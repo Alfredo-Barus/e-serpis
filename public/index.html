@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HAMEMAYU, Portal Data Terpadu Stunting Kelurahan Tegalpanggung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap"></noscript>
+<style>
+:root{
+  --ink:#0F172A;
+  --ink2:#334155;
+  --muted:#64748B;
+  --primary:#0B4A55;
+  --primary-hover:#0E5D6B;
+  --primary-soft:#EAF2F4;
+  --mid:#3A8190;
+  --gold:#C79A12;
+  --gold-soft:#FFFBEB;
+  --line:#CBD5E1;
+  --line-soft:#E2E8F0;
+  --bg:#F8FAFC;
+  --card:#FFFFFF;
+  --ok:#166534;
+  --ok-bg:#F0FDF4;
+  --ok-line:#BBF7D0;
+  --warn:#92400E;
+  --warn-bg:#FFFBEB;
+  --warn-line:#FDE68A;
+  --bad:#991B1B;
+  --bad-bg:#FEF2F2;
+  --bad-line:#FECACA;
+  --radius:8px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-padding-top:16px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.65 "Noto Sans",system-ui,-apple-system,sans-serif;
+  overflow-x:clip;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+img,svg{max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* Header Resmi 2 Lapis (Bersih tanpa bar hijau atas) */
+.site{
+  background:var(--card);
+  border-bottom:1px solid var(--line-soft);
+}
+.site .wrap{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-top:14px;
+  padding-bottom:14px;
+}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand img{height:54px;width:auto;flex:none}
+.brand-txt{border-left:1px solid var(--line-soft);padding-left:14px;min-width:0}
+.brand-txt .l1{font-size:12.5px;color:var(--muted);margin:0;line-height:1.35}
+.brand-txt .l2{
+  font-family:"Source Serif 4",Georgia,serif;
+  font-size:20px;
+  font-weight:700;
+  color:var(--primary);
+  margin:1px 0 0;
+  line-height:1.2;
+  letter-spacing:.2px;
+}
+.acct-bar{display:flex;align-items:center;gap:8px;flex:none}
+.pill-demo{
+  display:inline-flex;align-items:center;
+  background:var(--gold-soft);color:var(--warn);
+  border:1px solid var(--warn-line);
+  font-size:12px;font-weight:600;
+  padding:4px 10px;border-radius:999px;
+}
+.acct-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--bg);border:1px solid var(--line-soft);
+  padding:5px 11px;border-radius:999px;font-size:13px;color:var(--ink2);
+  max-width:260px;
+}
+.acct-chip .em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.acct-chip .rl{
+  background:var(--primary-soft);color:var(--primary);
+  padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:700;flex:none;
+}
+.icon-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:34px;height:34px;padding:0 10px;
+  border:1px solid var(--line);background:#fff;color:var(--ink2);
+  border-radius:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+}
+.icon-btn:hover{background:var(--bg);color:var(--primary);border-color:var(--primary)}
+
+/* Navigasi Desktop */
+.menu{
+  background:var(--card);
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:20;
+  box-shadow:0 1px 2px rgba(15,23,42,.04);
+}
+.menu .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.menu .wrap::-webkit-scrollbar{display:none}
+.menu a{
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--ink2);text-decoration:none;
+  padding:13px 16px 11px;
+  font-weight:600;font-size:14.5px;
+  border-bottom:3px solid transparent;
+  white-space:nowrap;transition:color .15s,background .15s;
+}
+.menu a:hover{color:var(--primary);background:var(--bg)}
+.menu a[aria-current=page]{color:var(--primary);border-bottom-color:var(--primary)}
+.bdg{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:20px;height:20px;padding:0 6px;border-radius:999px;
+  background:#B42318;color:#fff;font-size:11.5px;font-weight:700;
+}
+
+/* Tipografi & Layout Konten */
+main.wrap{padding-top:24px;padding-bottom:48px}
+.page-head{margin-bottom:20px}
+.crumb{font-size:13px;color:var(--muted);margin:0 0 6px}
+h1{
+  font-family:"Source Serif 4",Georgia,serif;
+  font-size:27px;line-height:1.25;margin:0;color:var(--ink);font-weight:700;
+}
+h1::after{content:"";display:block;width:48px;height:3px;background:var(--gold);margin-top:10px}
+h2{
+  font-family:"Source Serif 4",Georgia,serif;
+  font-size:20px;margin:28px 0 12px;padding-bottom:8px;
+  border-bottom:1px solid var(--line-soft);color:var(--primary);font-weight:700;
+}
+h3{font-family:"Source Serif 4",Georgia,serif;font-size:17.5px;margin:0 0 8px;color:var(--primary)}
+.lead{color:var(--muted);margin:8px 0 0;font-size:15px}
+
+/* Kartu & Panel */
+.panel{
+  background:var(--card);border:1px solid var(--line-soft);
+  border-radius:var(--radius);padding:20px;margin:0 0 16px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04);
+}
+.cap{font-weight:700;margin:0 0 12px;font-size:15.5px;color:var(--ink)}
+.src{font-size:13.5px;color:var(--muted);margin:10px 0 0}
+.empty-msg{color:var(--muted);font-size:14.5px;margin:6px 0}
+.meta{
+  background:var(--card);border:1px solid var(--line-soft);border-left:4px solid var(--primary);
+  border-radius:var(--radius);padding:14px 16px;margin:0 0 16px;font-size:14.5px;
+}
+.meta b{display:block;color:var(--primary);font-size:15.5px;margin-bottom:2px}
+.fresh{
+  border:1px solid var(--warn-line);border-left:4px solid var(--gold);
+  background:var(--warn-bg);color:var(--warn);
+  border-radius:var(--radius);padding:12px 16px;margin:0 0 16px;font-size:14.5px;
+}
+.fresh.ok{border-color:var(--ok-line);border-left-color:#16A34A;background:var(--ok-bg);color:var(--ok)}
+.fresh.bad{border-color:var(--bad-line);border-left-color:#DC2626;background:var(--bad-bg);color:var(--bad)}
+
+/* KPI Cards */
+.stats{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 18px;
+}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{
+  background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
+  padding:16px 18px;box-shadow:0 1px 2px rgba(15,23,42,.04);min-width:0;
+}
+.stat .lbl{font-size:13.5px;color:var(--muted);line-height:1.35;min-height:36px;font-weight:500}
+.stat .val{
+  font-family:"Source Serif 4",Georgia,serif;
+  font-size:34px;font-weight:700;color:var(--primary);line-height:1.15;margin:4px 0 6px;
+  font-variant-numeric:tabular-nums;
+}
+.stat .val.sm{font-size:24px;margin:8px 0}
+.stat .chg{font-size:13px;color:var(--muted);line-height:1.35}
+
+/* Grafik Vektor */
+.chart-wrap{position:relative;width:100%}
+.vchart{display:block;width:100%;height:auto;overflow:visible}
+.bar-hit{cursor:pointer;outline:none}
+.bar-hit:hover rect:nth-child(2),.bar-hit:focus rect:nth-child(2){opacity:.85}
+.chart-tip{
+  position:absolute;z-index:15;pointer-events:none;
+  transform:translate(-50%,-100%);
+  background:#0F172A;color:#fff;
+  padding:7px 10px;border-radius:6px;font-size:12.5px;line-height:1.4;
+  white-space:nowrap;box-shadow:0 6px 16px rgba(15,23,42,.22);
+}
+.chart-tip span{color:#CBD5E1;font-size:11.5px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink2);margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:middle}
+
+/* Form & Buttons */
+label{display:block;font-weight:600;margin:14px 0 6px;font-size:14.5px;color:var(--ink2)}
+label:first-child{margin-top:0}
+select,input[type=search],input[type=date],input[type=email],input[type=text],input[type=number],textarea{
+  width:100%;min-height:44px;font:inherit;color:var(--ink);background:#fff;
+  border:1px solid var(--line);border-radius:6px;padding:8px 12px;
+}
+textarea{min-height:82px;resize:vertical}
+select:focus,input:focus,textarea:focus,button:focus-visible,a:focus-visible{
+  outline:2px solid var(--mid);outline-offset:2px;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:42px;padding:8px 18px;font:inherit;font-weight:600;font-size:14.5px;
+  border:1px solid var(--primary);border-radius:6px;
+  background:var(--primary);color:#fff;cursor:pointer;text-decoration:none;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.btn:hover:not([disabled]){background:var(--primary-hover)}
+.btn.alt{background:#fff;color:var(--primary)}
+.btn.alt:hover:not([disabled]){background:var(--primary-soft)}
+.btn.danger{background:#fff;color:var(--bad);border-color:#FCA5A5}
+.btn.danger:hover:not([disabled]){background:var(--bad-bg)}
+.btn.sm{min-height:36px;padding:5px 12px;font-size:13.5px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px;gap:3px;margin-bottom:16px}
+.seg .btn{border:0;border-radius:6px;min-height:36px;padding:6px 16px;font-size:14px}
+.seg .btn.alt{background:transparent;color:var(--ink2)}
+.seg .btn[aria-pressed=true]{background:var(--primary);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;align-items:stretch}
+.grid>div{display:flex;flex-direction:column;justify-content:space-between}
+.grid-2{grid-template-columns:1fr}
+.grid-4{grid-template-columns:repeat(2,1fr)}
+@media(min-width:640px){.grid-2{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:760px){.grid-4{grid-template-columns:repeat(4,1fr)}}
+.two-col{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:840px){.two-col{grid-template-columns:1.15fr .85fr}}
+
+/* Tabel & Responsive Cards */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{background:var(--bg);color:var(--primary);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.3px;border-bottom:2px solid var(--line)}
+td.n,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input.num{text-align:right;font-variant-numeric:tabular-nums}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:12px 0 0;font-size:14.5px}
+.chk input{width:20px;height:20px;min-height:20px;margin-top:2px;flex:none}
+#aiTxt{font-family:Consolas,'Courier New',monospace;font-size:13px;min-height:220px;background:var(--bg)}
+
+/* Kartu Verifikasi AI Agent */
+.v-card{
+  background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
+  padding:18px;margin:0 0 14px;box-shadow:0 1px 2px rgba(15,23,42,.04);
+}
+.v-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.v-title{font-size:17px;font-weight:700;color:var(--primary);margin:0}
+.v-meta{font-size:13.5px;color:var(--muted);margin:2px 0 0}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;
+  font-size:12.5px;font-weight:700;border:1px solid transparent;
+}
+.badge.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-line)}
+.badge.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
+.badge.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad-line)}
+.badge.neu{background:var(--bg);color:var(--ink2);border-color:var(--line)}
+.v-nums{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+  background:var(--bg);border:1px solid var(--line-soft);border-radius:6px;padding:12px;margin-bottom:12px;
+}
+@media(min-width:640px){.v-nums{grid-template-columns:repeat(4,1fr)}}
+.v-nums div span{display:block;font-size:12px;color:var(--muted)}
+.v-nums div strong{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.ai-box{
+  border:1px solid var(--line-soft);border-left:4px solid var(--primary);
+  background:#F8FAFC;border-radius:6px;padding:12px 14px;margin-bottom:12px;font-size:14px;
+}
+.ai-box.perhatian{border-left-color:var(--gold);background:var(--warn-bg)}
+.ai-box.janggal{border-left-color:#DC2626;background:var(--bad-bg)}
+.ai-box-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
+.ai-box-top strong{font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--ink)}
+.ai-box p{margin:4px 0}
+.inline-box{
+  margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);
+}
+
+/* Temuan Cards */
+.fnd{
+  border:1px solid var(--line-soft);border-left:4px solid var(--muted);
+  border-radius:var(--radius);padding:14px 16px;margin:0 0 12px;background:#fff;
+}
+.fnd b{display:block;font-size:12px;letter-spacing:.5px;margin-bottom:3px}
+.fnd.m{border-left-color:#DC2626;background:var(--bad-bg)}.fnd.m b{color:var(--bad)}
+.fnd.k{border-left-color:var(--gold);background:var(--warn-bg)}.fnd.k b{color:var(--warn)}
+.fnd.p{border-left-color:#EA580C;background:#FFF7ED}.fnd.p b{color:#9A3412}
+.fnd.h{border-left-color:#16A34A;background:var(--ok-bg)}.fnd.h b{color:var(--ok)}
+.fnd .jd{display:block;font-weight:700;font-size:15.5px;margin:2px 0 4px}
+.fnd .us{margin:8px 0 0;font-size:14px;color:var(--ink2)}
+.kep{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px;font-size:14px}
+
+/* Details & Modal */
+details{border:1px solid var(--line-soft);border-radius:var(--radius);margin:0 0 12px;background:#fff}
+summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--primary)}
+details[open] summary{border-bottom:1px solid var(--line-soft)}
+.in{padding:14px 16px}
+.modal-backdrop{
+  position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.48);
+  display:flex;align-items:center;justify-content:center;padding:16px;
+}
+.modal-card{
+  background:#fff;border-radius:10px;max-width:560px;width:100%;max-height:86vh;overflow-y:auto;
+  padding:22px;box-shadow:0 20px 40px rgba(15,23,42,.22);
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;border-bottom:1px solid var(--line-soft);padding-bottom:10px}
+.modal-head h2{margin:0;border:0;padding:0;font-size:19px}
+
+/* Login Overlay */
+#login{
+  position:fixed;inset:0;z-index:60;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+#login .box{
+  max-width:430px;width:100%;background:#fff;border:1px solid var(--line-soft);
+  border-radius:12px;padding:34px 28px;text-align:center;
+  box-shadow:0 12px 32px rgba(15,23,42,.08);
+}
+#login img{height:82px;width:auto}
+#login h1{font-size:22px;margin:14px 0 4px;color:var(--primary)}
+#login h1::after{margin:10px auto 0}
+
+/* Footer & Sign */
+.foot{
+  background:var(--card);color:var(--muted);margin-top:32px;padding:22px 0;
+  font-size:13.5px;border-top:1px solid var(--line-soft);line-height:1.65;
+}
+.foot b{color:var(--primary);font-family:"Source Serif 4",Georgia,serif;font-size:16px}
+.sign{display:none;margin-top:34px;justify-content:space-between;gap:40px}
+[hidden]{display:none!important}
+
+/* Mobile Bottom Nav & Responsive */
+.bnav{display:none}
+.sheet-backdrop{
+  position:fixed;inset:0;z-index:45;background:rgba(15,23,42,.42);
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.sheet{
+  background:#fff;width:100%;border-radius:14px 14px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -10px 30px rgba(15,23,42,.18);
+}
+.sheet a,.sheet button{
+  display:flex;align-items:center;justify-content:space-between;width:100%;
+  padding:13px 14px;border:1px solid var(--line-soft);border-radius:8px;
+  background:#fff;color:var(--ink);font:inherit;font-weight:600;text-decoration:none;margin-bottom:8px;
+}
+
+@media(max-width:719px){
+  .wrap{padding:0 14px}
+  .site .wrap{padding-top:11px;padding-bottom:11px;gap:10px}
+  .brand img{height:42px}
+  .brand-txt{padding-left:10px}
+  .brand-txt .l1{font-size:11px}
+  .brand-txt .l2{font-size:16px}
+  .acct-chip .em,.pill-demo{display:none}
+  .acct-chip{padding:4px 8px}
+  .menu{display:none}
+  body{padding-bottom:72px}
+  .bnav{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:35;
+    background:#fff;border-top:1px solid var(--line);
+    padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));
+    box-shadow:0 -2px 10px rgba(15,23,42,.06);
+  }
+  .bnav a,.bnav button{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    min-height:52px;padding:4px 2px;border:0;background:none;
+    color:var(--muted);text-decoration:none;font:inherit;font-size:11.5px;font-weight:600;
+    position:relative;cursor:pointer;
+  }
+  .bnav a[aria-current=page]{color:var(--primary)}
+  .bnav .nav-ico{font-size:17px;line-height:1.1}
+  .bnav .bdg{position:absolute;top:4px;right:16%;min-width:16px;height:16px;font-size:10px;padding:0 4px}
+  h1{font-size:22px}
+  .stat .val{font-size:28px}
+  .row .btn{flex:1 1 100%}
+  table.rt,table.rt tbody{display:block;width:100%}
+  table.rt tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line-soft);border-radius:8px;background:#fff;margin:0 0 10px;padding:4px 0}
+  table.rt tr:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table.rt td{display:block;grid-column:1/-1;padding:6px 12px;border:0;font-size:14.5px}
+  table.rt td[data-h]{grid-column:auto}
+  table.rt td[data-l]::before{content:attr(data-l);display:block;font-size:11.5px;font-weight:600;color:var(--muted)}
+  table.rt td:first-child{font-weight:700;color:var(--primary);background:var(--bg);border-bottom:1px solid var(--line-soft);margin-bottom:4px}
+  table.rt td:first-child::before{display:none}
+}
+
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;padding-bottom:0;font-size:11pt}
+  .menu,.bnav,.acct-bar,.btn,#login,.row,#bulanGrid,.crumb,.foot,#v-arsip>.page-head,#v-arsip>h2,#v-arsip>.panel{display:none!important}
+  .panel,.stat{box-shadow:none;break-inside:avoid}
+  .sign{display:flex;break-inside:avoid}
+  .kep button{display:none}
+  body:not(.print-year) #arsipTahunPrint{display:none!important}
+  body.print-year #arsipIsi{display:none!important}
+  body.print-year #arsipTahunPrint{display:block!important}
+  body.print-year #arsipTahunPrint .panel{display:block!important;border:1px solid #CBD5E1;padding:12px}
+}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B4A55">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">
+      <img src="logo.png" alt="Logo Pemerintah Kota Yogyakarta">
+      <div class="brand-txt">
+        <p class="l1">Pemerintah Kota Yogyakarta &middot; Kemantren Danurejan</p>
+        <p class="l2">HAMEMAYU &middot; KEL. TEGALPANGGUNG</p>
+      </div>
+    </div>
+    <div class="acct-bar">
+      <span class="pill-demo" id="demoPill" hidden>Simulasi Demo</span>
+      <span class="acct-chip" id="acctChip" hidden><span class="em" id="whoEmail"></span><span class="rl" id="whoRole"></span></span>
+      <button class="icon-btn" id="btnHelp" type="button" title="Informasi Ringkas Sistem" aria-label="Informasi Ringkas Sistem">?</button>
+      <button class="icon-btn" id="btnKeluar" type="button" hidden>Keluar</button>
+    </div>
+  </div>
+</header>
+
+<nav class="menu" aria-label="Menu utama">
+  <div class="wrap">
+    <a href="#beranda">Beranda</a>
+    <a href="#posyandu" id="navPosyandu">Posyandu RW<span class="bdg" id="pyBdg" hidden></span></a>
+    <a href="#temuan">Temuan<span class="bdg" id="tmBdg" hidden></span></a>
+    <a href="#arsip">Arsip</a>
+    <a href="#input">Input &amp; Dinkes</a>
+    <a href="#pengguna">Pengguna</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="v-beranda" hidden>
+    <div class="page-head">
+      <p class="crumb">Beranda &rsaquo; Ringkasan Eksekutif</p>
+      <h1>Data Terpadu Stunting</h1>
+      <p class="lead">Portal HAMEMAYU Kelurahan Tegalpanggung: hanya menayangkan data agregat final yang telah diverifikasi.</p>
+    </div>
+
+    <div class="meta"><b id="stamp1">Belum ada data final pada periode ini.</b><span id="stamp2"></span></div>
+    <div id="fresh" class="fresh" hidden></div>
+
+    <div id="home" hidden>
+      <div class="seg" role="group" aria-label="Pilih kelompok umur">
+        <button class="btn" data-kel="balita" aria-pressed="true" type="button">Balita (0&ndash;59 bln)</button>
+        <button class="btn alt" data-kel="baduta" aria-pressed="false" type="button">Baduta (0&ndash;23 bln)</button>
+      </div>
+
+      <div class="stats" id="cards"></div>
+
+      <div class="two-col" id="homeTwoCol">
+        <div class="panel" id="trendPanel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+            <p class="cap" id="chartCap" style="margin:0"></p>
+            <select id="sInd" aria-label="Pilih indikator grafik" style="width:auto;min-height:36px;padding:4px 10px;font-size:13.5px"></select>
+          </div>
+          <div class="chart-wrap" id="trendChart"></div>
+          <div class="legend">
+            <span><i style="background:#0B4A55"></i>Bulan terbaru</span>
+            <span><i style="background:#5E9CA8"></i>Data resmi</span>
+            <span><i style="background:#94B8BF"></i>Simulasi</span>
+            <span><i style="background:#C79A12"></i>Garis tren / ambang</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <p class="cap">Ringkasan Eksekutif</p>
+          <p id="ringkas" style="margin:0 0 12px"></p>
+          <div id="catPanel" hidden style="border-top:1px solid var(--line-soft);padding-top:10px;margin-top:10px">
+            <strong style="font-size:13px;color:var(--primary)">CATATAN ADMIN</strong>
+            <p id="catIsi" style="margin:4px 0 0;font-size:14px"></p>
+          </div>
+          <div style="border-top:1px solid var(--line-soft);padding-top:10px;margin-top:10px">
+            <strong style="font-size:13px;color:var(--primary)">TEMUAN BULAN INI</strong>
+            <p id="tmHomeIsi" style="margin:4px 0 10px;font-size:14px"></p>
+            <a class="btn alt sm" href="#temuan">Buka Temuan &amp; Keputusan</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="rwAwalBulan" hidden style="border-left:4px solid var(--gold)">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+          <div>
+            <p class="cap" style="margin:0">Update Posyandu Awal Bulan (Sudah ACC Admin)</p>
+            <p id="rwAwalIsi" style="margin:4px 0 0"></p>
+          </div>
+          <a class="btn alt sm" href="#posyandu">Buka Data Posyandu</a>
+        </div>
+      </div>
+
+      <div class="panel" id="rwChartPanel">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px">
+          <div>
+            <p class="cap" id="rwChartCap" style="margin:0">Capaian Kehadiran Posyandu Final per RW</p>
+            <p class="src" id="rwChartSub" style="margin:2px 0 0"></p>
+          </div>
+          <a class="btn alt sm" href="#posyandu" id="lnkHomePy">Lihat Detail Posyandu</a>
+        </div>
+        <div class="chart-wrap" id="rwChart"></div>
+        <div class="legend">
+          <span><i style="background:#0B4A55"></i>&ge; 80% (Baik)</span>
+          <span><i style="background:#C79A12"></i>50%&ndash;79% (Perlu Perhatian)</span>
+          <span><i style="background:#B42318"></i>&lt; 50% (Rendah)</span>
+          <span><i style="background:#E2E8F0"></i>Belum ACC / Belum Isi</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="btn alt" id="btnWa" type="button">Salin Ringkasan WhatsApp</button>
+        <a class="btn alt" id="lnkWa" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
+        <a class="btn" href="#arsip">Arsip &amp; Cetak PDF</a>
+      </div>
+      <p id="waNote" class="src" role="status"></p>
+    </div>
+  </section>
+
+  <section id="v-posyandu" hidden>
+    <div class="page-head">
+      <p class="crumb" id="pyCrumb">Beranda &rsaquo; Posyandu RW</p>
+      <h1 id="pyHeading">Data Posyandu RW</h1>
+      <p class="lead" id="pyLead">Rekapitulasi posyandu per RW yang telah diverifikasi dan disahkan Admin.</p>
+    </div>
+
+    <div id="pyWarn" class="fresh bad" hidden>Gagal memuat data posyandu. Pastikan aturan Firestore terbaru sudah di-deploy.</div>
+    <div id="pyKosong" class="meta">Belum ada data kiriman Google Form dari RT/RW.</div>
+
+    <div id="pyIsi" hidden>
+      <div class="panel">
+        <div class="grid grid-2">
+          <div>
+            <label for="pyPeriode">Periode</label>
+            <select id="pyPeriode"></select>
+          </div>
+          <div>
+            <label for="pyFilter">Tampilkan</label>
+            <select id="pyFilter"></select>
+          </div>
+        </div>
+        <p class="src" id="pyBanding"></p>
+      </div>
+
+      <div class="stats" id="pyStat"></div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px">
+        <p class="src" id="pyBelum" style="margin:0"></p>
+        <button class="btn alt sm" id="btnWaBelum" type="button" hidden>Salin Pengingat WA RW</button>
+      </div>
+      <p id="pyMsg" class="src" role="status" style="margin:0 0 12px;font-weight:600;color:var(--primary)"></p>
+
+      <div id="pySyncPanel" class="panel" hidden style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+        <div>
+          <strong style="color:var(--primary)">Sinkronkan Total RW Terverifikasi ke Rekap Bulan Ini</strong>
+          <p class="src" id="pySyncDesc" style="margin:2px 0 0"></p>
+        </div>
+        <button class="btn sm" id="btnSyncPeriode" type="button">Terbitkan Rekap RW ke Beranda</button>
+      </div>
+
+      <div id="pyCardsWrap"></div>
+    </div>
+  </section>
+
+  <section id="v-temuan" hidden>
+    <div class="page-head">
+      <p class="crumb">Beranda &rsaquo; Temuan &amp; Keputusan</p>
+      <h1>Temuan dan Keputusan</h1>
+      <p class="lead">Evaluasi otomatis data bulanan kelurahan serta catatan keputusan tindak lanjut pimpinan.</p>
+    </div>
+
+    <div id="tmKosong" class="meta">Belum ada data bulanan final. Temuan muncul setelah data diinput atau diterbitkan.</div>
+    <div id="tmIsi" hidden>
+      <div class="panel">
+        <label for="tmPeriode">Periode</label>
+        <select id="tmPeriode"></select>
+        <p class="src" id="tmAmbang"></p>
+        <p class="src" id="tmTanpa" hidden></p>
+      </div>
+      <div class="stats" id="tmStat"></div>
+      <div id="tmKepWarn" class="fresh bad" hidden>Catatan keputusan belum dapat dimuat. Pastikan aturan Firestore terbaru sudah terpasang.</div>
+
+      <div id="aiPanel" hidden>
+        <h2>Draf Nota Dinas Pimpinan</h2>
+        <div class="panel">
+          <p style="margin-top:0;font-size:14.5px">Menyusun otomatis draf ringkas Nota Dinas dari angka final, temuan, dan catatan keputusan bulan terpilih (siap tempel ke Word atau WhatsApp).</p>
+          <div class="row" style="margin-top:0">
+            <button class="btn sm" id="aiNota" type="button">Susun Draf Nota Bulan Ini</button>
+            <button class="btn alt sm" id="aiTren" type="button">Susun Ringkasan Lintas Bulan</button>
+          </div>
+          <p class="src" id="aiMsg" role="status"></p>
+          <div id="aiOut" hidden style="margin-top:10px">
+            <label for="aiTxt" id="aiLbl">Draf Nota Dinas</label>
+            <textarea id="aiTxt" readonly></textarea>
+            <div class="row"><button class="btn sm" id="aiCopy" type="button">Salin Draf Nota</button></div>
+          </div>
+        </div>
+      </div>
+
+      <h2>Perlu Dicek</h2><div id="tmCek"></div>
+      <h2>Perlu Perhatian</h2><div id="tmPer"></div>
+      <h2>Kabar Baik</h2><div id="tmBaik"></div>
+      <h2>Riwayat Catatan Keputusan</h2>
+      <div class="panel"><div class="scroll" id="tmRiwayat"></div></div>
+    </div>
+  </section>
+
+  <section id="v-arsip" hidden>
+    <div class="page-head">
+      <p class="crumb">Beranda &rsaquo; Arsip &amp; Laporan</p>
+      <h1>Arsip dan Unduhan</h1>
+      <p class="lead">Pilih bulan final untuk melihat Data Ringkas Gizi, mencetak lembar pengesahan A4, atau mengunduh data.</p>
+    </div>
+
+    <div class="grid" id="bulanGrid" style="margin-bottom:18px"></div>
+
+    <div id="arsipIsi" hidden>
+      <h2 id="arsipJudul" style="margin-top:0"></h2>
+      <div class="panel" id="arsipTbl"></div>
+      <div class="sign" id="sign"></div>
+      <div class="row">
+        <button class="btn" id="btnPrint" type="button">Cetak / Simpan PDF (A4)</button>
+        <button class="btn alt" id="btnDlBulan" type="button">Unduh CSV</button>
+        <button class="btn alt" id="btnXlBulan" type="button">Unduh Excel (.xlsx)</button>
+      </div>
+    </div>
+
+    <h2>Rekapitulasi &amp; Infografis Tahunan 2026</h2>
+    <div class="panel">
+      <p style="margin-top:0">Seluruh bulan final yang telah tercatat pada tahun 2026.</p>
+      <div class="row" style="margin-top:0">
+        <button class="btn" id="btnPrintTahun" type="button">Cetak / Simpan PDF Rekap Tahunan (A4)</button>
+        <button class="btn alt" id="btnDlTahun" type="button">Unduh Rekapitulasi 2026 (CSV)</button>
+        <button class="btn alt" id="btnXlTahun" type="button">Unduh Rekapitulasi 2026 (Excel)</button>
+      </div>
+      <p id="note" class="src" role="status"></p>
+    </div>
+    <div id="arsipTahunPrint" hidden>
+      <h2 style="margin-top:10px">Portal HAMEMAYU: Infografis &amp; Rekapitulasi Tahunan 2026, Kelurahan Tegalpanggung</h2>
+      <div class="panel">
+        <p class="cap">Tren Prevalensi Stunting Balita &amp; Baduta (2026)</p>
+        <div class="chart-wrap" id="arsipTrendChart"></div>
+      </div>
+      <div class="panel" id="arsipTahunTbl"></div>
+      <div class="sign" id="signTahun"></div>
+    </div>
+  </section>
+
+  <section id="v-input" hidden>
+    <div class="page-head">
+      <p class="crumb">Beranda &rsaquo; Input &amp; Impor Resmi</p>
+      <h1>Input Data Bulanan</h1>
+      <p class="lead">Khusus Admin Kelurahan. Digunakan untuk mengimpor berkas Excel resmi Dinas Kesehatan atau mencatat data agregat final.</p>
+    </div>
+
+    <h2 style="margin-top:0">Impor Excel Resmi Dinkes</h2>
+    <div class="panel">
+      <p style="margin-top:0;font-size:14.5px">Berkas dibaca 100% di browser (tidak diunggah ke server mana pun). Hanya delapan angka agregat Kelurahan Tegalpanggung yang diambil.</p>
+      <div class="grid grid-2">
+        <div><label for="impFile">Berkas Excel (.xlsx, maks 5 MB)</label><input id="impFile" type="file" accept=".xlsx"></div>
+        <div><label for="impPeriode">Periode Data</label><select id="impPeriode"></select></div>
+      </div>
+      <div class="row"><button class="btn alt" id="impBaca" type="button">Baca &amp; Periksa Silang Berkas</button></div>
+      <div id="impHasil" role="status" style="margin-top:14px"></div>
+    </div>
+
+    <h2>Isi atau Periksa Manual</h2>
+    <div class="panel">
+      <div class="grid grid-2">
+        <div><label for="inPeriode">Periode</label><select id="inPeriode"></select></div>
+        <div><label for="inTgl">Tanggal Data Diterima</label><input id="inTgl" type="date"></div>
+      </div>
+      <p class="src">Hanya angka agregat kelurahan; dilarang mengisi nama, NIK, atau alamat individu.</p>
+    </div>
+    <div id="formIn"></div>
+    <div class="panel">
+      <label for="inCat">Catatan Bulan Ini (opsional, maks 300 karakter)</label>
+      <textarea id="inCat" maxlength="300"></textarea>
+    </div>
+    <div class="row">
+      <button class="btn alt" id="btnCek" type="button">Periksa Data</button>
+      <button class="btn" id="btnSimpan" type="button">Simpan Data Final</button>
+      <button class="btn alt" id="btnKosong" type="button">Kosongkan</button>
+    </div>
+    <div id="cekHasil" class="meta" role="status" style="margin:16px 0 0;display:none"></div>
+    <div id="cerdas" hidden style="margin-top:12px"></div>
+
+    <details style="margin-top:28px">
+      <summary>Pengaturan Simulasi Demo &amp; Reset Data</summary>
+      <div class="in">
+        <p style="margin-top:0;font-size:14.5px">Gunakan simulasi untuk demo grafik historis Januari&ndash;Oktober 2026, atau hapus seluruh data portal jika ingin memulai pencatatan bersih dari nol lewat Google Form.</p>
+        <div class="row" style="margin-top:0">
+          <button class="btn alt sm" id="btnSeed" type="button">Isi Data Simulasi (Jan&ndash;Okt)</button>
+          <button class="btn danger sm" id="btnHapusCth" type="button">Hapus Data Simulasi</button>
+          <button class="btn danger sm" id="btnResetAll" type="button">Hapus Semua Data Portal (Mulai dari Nol)</button>
+        </div>
+        <p id="seedMsg" class="src" role="status"></p>
+      </div>
+    </details>
+  </section>
+
+  <section id="v-pengguna" hidden>
+    <div class="page-head">
+      <p class="crumb">Beranda &rsaquo; Kelola Pengguna</p>
+      <h1>Kelola Pengguna Portal</h1>
+      <p class="lead">Daftar akun Google yang diberi hak akses masuk. Hanya Admin yang dapat mengubah daftar ini.</p>
+    </div>
+    <div class="panel">
+      <p class="cap">Tambah atau Ubah Pengguna</p>
+      <div class="grid grid-4">
+        <div><label for="uEmail">Email Google</label><input id="uEmail" type="email" autocomplete="off" placeholder="nama@gmail.com"></div>
+        <div><label for="uNama">Nama Lengkap</label><input id="uNama" type="text" autocomplete="off"></div>
+        <div><label for="uJabatan">Jabatan</label><input id="uJabatan" type="text" autocomplete="off"></div>
+        <div><label for="uPeran">Peran</label><select id="uPeran"><option value="pembaca">Pembaca (hanya melihat data final)</option><option value="admin">Admin (verifikasi &amp; kelola)</option></select></div>
+      </div>
+      <div class="row"><button class="btn" id="btnUser" type="button">Simpan Pengguna</button></div>
+      <p id="uMsg" class="src" role="status"></p>
+    </div>
+    <h2>Daftar Pengguna Terdaftar</h2>
+    <div class="panel"><div class="scroll"><table id="uTbl" class="rt"></table></div></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <b>Portal HAMEMAYU, Kelurahan Tegalpanggung</b><br>
+    Jl. Tukangan 51 A, Kemantren Danurejan, Kota Yogyakarta &middot; Telp. (0274) 586952 &middot; tegalpanggung@jogjakota.go.id<br>
+    Sistem Data Terpadu Stunting (Agregat Internal) &middot; Kerja sama STMM Yogyakarta &times; Kelurahan Tegalpanggung.
+  </div>
+</footer>
+
+<nav class="bnav" id="bnav" aria-label="Navigasi cepat mobile" hidden>
+  <a href="#beranda"><span class="nav-ico">&#9638;</span><span>Beranda</span></a>
+  <a href="#posyandu"><span class="nav-ico">&#10003;</span><span>Posyandu</span><span class="bdg" id="mPyBdg" hidden></span></a>
+  <a href="#temuan"><span class="nav-ico">&#9873;</span><span>Temuan</span><span class="bdg" id="mTmBdg" hidden></span></a>
+  <a href="#arsip"><span class="nav-ico">&#9776;</span><span>Arsip</span></a>
+  <button type="button" id="mMoreBtn" hidden><span class="nav-ico">&#9881;</span><span>Kelola</span></button>
+</nav>
+
+<div class="sheet-backdrop" id="mSheet" hidden>
+  <div class="sheet">
+    <p class="cap" style="margin-bottom:10px">Menu Admin</p>
+    <a href="#input">Input &amp; Impor Excel Dinkes <span>&rsaquo;</span></a>
+    <a href="#pengguna">Kelola Pengguna Portal <span>&rsaquo;</span></a>
+    <button type="button" id="mSheetClose" style="justify-content:center;color:var(--muted);margin-bottom:0">Tutup</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="helpModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-head">
+      <h2 id="helpTitle">Informasi Sistem</h2>
+      <button class="icon-btn" id="helpClose" type="button" aria-label="Tutup">&times;</button>
+    </div>
+    <p style="margin-top:0"><strong>Alur Data Final:</strong> Kiriman Google Form dari RW diperiksa otomatis oleh AI Agent (cek logika angka, perbandingan tren, dan sensor privasi), masuk ke antrean Admin, dan <strong>baru tampil di Beranda serta Grafik setelah di-ACC Admin</strong>.</p>
+    <p><strong>Ketentuan Data Agregat:</strong> Portal hanya memuat angka total tingkat RW dan kelurahan. Nama anak, NIK, nomor telepon, dan alamat perseorangan dilarang masuk dan disensor otomatis.</p>
+    <p><strong>Rumus Indikator:</strong></p>
+    <ul style="margin:6px 0 0;padding-left:20px;font-size:14.5px">
+      <li><strong>Kehadiran Posyandu:</strong> (Jumlah Ditimbang &divide; Jumlah Sasaran) &times; 100%</li>
+      <li><strong>Prevalensi Stunting:</strong> (Jumlah Stunting &divide; Jumlah Ditimbang) &times; 100%</li>
+      <li><strong>Prevalensi Wasting:</strong> (Jumlah Wasting &divide; Jumlah Ditimbang) &times; 100%</li>
+    </ul>
+  </div>
+</div>
+
+<div id="login">
+  <div class="box">
+    <img src="logo.png" alt="Logo Pemkot Yogyakarta">
+    <h1>PORTAL HAMEMAYU</h1>
+    <p style="color:var(--muted);margin:6px 0 14px">Sistem Data Terpadu Stunting, Kelurahan Tegalpanggung</p>
+    <p style="font-size:14.5px;color:var(--ink2);margin:0 0 18px">Portal internal data agregat Kemantren Danurejan. Masuk dengan akun Google yang telah didaftarkan Admin kelurahan.</p>
+    <p id="loginInfo" role="status" style="color:var(--primary);font-size:14px;min-height:20px"></p>
+    <p id="loginMsg" role="alert" style="color:var(--bad);font-size:14px"></p>
+    <button class="btn" id="enter" type="button" style="width:100%">Masuk dengan Akun Google</button>
+  </div>
+</div>
+
+<script src="xlsx.mini.min.js" defer></script>
+<script src="charts.js"></script>
+<script>
+var BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],
+KEL={balita:'Balita',baduta:'Baduta'},
+FLD=[['sasaran','Jumlah sasaran'],['ditimbang','Jumlah ditimbang'],['stunting','Jumlah stunting'],['wasting','Jumlah wasting (gizi kurang)']],
+FLDK=['sasaran','ditimbang','stunting','wasting'],
+INDS={prev:'Prevalensi stunting (%)',hadir:'Kehadiran ke posyandu (%)',stu:'Jumlah stunting',was:'Jumlah wasting (gizi kurang)'},
+DATA={},LAST=0,KIR={},KIRERR=false,KEP={},KEPERR=false,USERS=[],IMP=null,RWN=16,
+S={kel:'balita',ind:'prev',am:0,tm:0,tmMsg:'',py:0,pyf:'pending',sig:''},
+VIEWS=['beranda','posyandu','temuan','arsip','input','pengguna'],
+VER={belum:'Menunggu ACC',terverifikasi:'Terverifikasi',ditolak:'Ditolak'},
+AMB={sasaran:15,lonjak:3,hadir:10},AMB2={prev:14,wast:10,hadir:80,wnaik:1},
+LB={sas:'sasaran',tim:'ditimbang',stu:'stunting',was:'wasting'},
+STL={belum:'Belum ditanggapi',proses:'Sedang ditindaklanjuti',selesai:'Selesai',tidakperlu:'Tidak perlu tindakan'},
+STP=['proses','selesai','tidakperlu'];
+
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pc(a,b){return b?a/b*100:0}
+function f1(x){return x.toFixed(1).replace('.',',')}
+function pad2(m){return ('0'+m).slice(-2)}
+function tgl(x){if(!x)return '';var p=x.split('-');return p.length===3?(+p[2]+' '+BLN[+p[1]-1]+' '+p[0]):x}
+function tglD(d){return d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'})}
+function ms(){var a=[];for(var m=1;m<=12;m++)if(DATA[m])a.push(m);return a}
+function ik(g,m){var d=DATA[m][g];return{sas:d.sasaran,tim:d.ditimbang,stu:d.stunting,was:d.wasting,prev:pc(d.stunting,d.ditimbang),hadir:pc(d.ditimbang,d.sasaran),wprev:pc(d.wasting,d.ditimbang)}}
+function val(g,m,k){return ik(g,m)[k]}
+function fmt(k,v){return k==='prev'||k==='hadir'?f1(v)+'%':String(v)}
+function pembanding(m,cth){var a=DATA[m-1],P=a&&!!a.contoh===!!cth?m-1:0,b=P&&DATA[P-1],PP=b&&!!b.contoh===!!cth?P-1:0;return{P:P,PP:PP,tanpa:(m>1&&!P)?m-1:0,beda:!!(m>1&&a&&!P)}}
+function tanpaTxt(n,beda){return 'Data '+BLN[n-1]+(beda?' berbeda jenis (simulasi dan asli)':' belum ada')+', sehingga bulan ini tidak dibandingkan dengan bulan sebelumnya.'}
+
+/* Helper Posyandu */
+function kirList(m){return Object.keys(KIR).map(function(i){return KIR[i]}).filter(function(x){return x.bulan===m})}
+function kirBulanFinal(){
+  var o={};
+  Object.keys(KIR).forEach(function(i){if(KIR[i].verifikasi==='terverifikasi')o[KIR[i].bulan]=1});
+  return Object.keys(o).map(Number).sort(function(a,b){return a-b});
+}
+function kirBulanSemua(){
+  var o={};
+  Object.keys(KIR).forEach(function(i){o[KIR[i].bulan]=1});
+  return Object.keys(o).map(Number).sort(function(a,b){return a-b});
+}
+function kirPendingCount(){
+  return Object.keys(KIR).filter(function(i){return KIR[i].verifikasi==='belum'}).length;
+}
+function kirVerifiedTot(m){
+  var t={n:0,bT:0,bU:0,dT:0,dU:0};
+  kirList(m).forEach(function(x){
+    if(x.verifikasi!=='terverifikasi')return;
+    t.n++;t.bT+=x.bT;t.bU+=x.bU;t.dT+=x.dT;t.dU+=x.dU;
+  });
+  return t;
+}
+
+/* Modal Bantuan */
+$('btnHelp').onclick=function(){$('helpModal').hidden=false};
+$('helpClose').onclick=function(){$('helpModal').hidden=true};
+$('helpModal').onclick=function(e){if(e.target===$('helpModal'))$('helpModal').hidden=true};
+
+/* Mobile Bottom Sheet */
+$('mMoreBtn').onclick=function(){$('mSheet').hidden=false};
+$('mSheetClose').onclick=function(){$('mSheet').hidden=true};
+$('mSheet').onclick=function(e){if(e.target===$('mSheet')||e.target.closest('a'))$('mSheet').hidden=true};
+
+/* Routing */
+function route(){
+  var h=(location.hash||'#beranda').slice(1);
+  if(VIEWS.indexOf(h)<0)h='beranda';
+  if((h==='input'||h==='pengguna')&&window.PERAN!=='admin'){location.hash='#beranda';return}
+  VIEWS.forEach(function(v){$('v-'+v).hidden=v!==h});
+  document.querySelectorAll('nav.menu a, nav.bnav a').forEach(function(a){
+    if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  if(h==='beranda')renderHome();
+  if(h==='posyandu')renderPosyandu();
+  if(h==='temuan')renderTemuan();
+  if(h==='arsip')renderArsip();
+  if(h==='pengguna'&&window.muatUser)window.muatUser();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+/* Render Beranda (Hanya Data Final) */
+function renderRwBeranda(mTarget){
+  var g=S.kel;
+  var aFinal=kirBulanFinal();
+  var m=(mTarget&&kirVerifiedTot(mTarget).n>0)?mTarget:(aFinal.length?aFinal[aFinal.length-1]:0);
+  if(!m){
+    $('rwChartCap').textContent='Capaian Kehadiran Posyandu Final per RW';
+    $('rwChartSub').textContent='Belum ada kiriman posyandu yang di-ACC Admin.';
+    PortalCharts.renderRwChart($('rwChart'),[]);
+    return;
+  }
+  var L=kirList(m),tot=kirVerifiedTot(m);
+  $('rwChartCap').textContent='Kehadiran '+KEL[g]+' Final per RW ('+BLN[m-1]+' 2026)';
+  $('rwChartSub').textContent=tot.n+' dari '+RWN+' RW terverifikasi'+(g==='balita'?' ('+tot.bU+' dari '+tot.bT+' anak, '+f1(pc(tot.bU,tot.bT))+'%)':' ('+tot.dU+' dari '+tot.dT+' anak, '+f1(pc(tot.dU,tot.dT))+'%)')+'.';
+  var items=[];
+  for(var r=1;r<=RWN;r++){
+    var found=null;
+    L.forEach(function(x){if(x.rw===r&&x.verifikasi==='terverifikasi')found=x});
+    if(!found){
+      items.push({rwLabel:'RW '+pad2(r),filled:false,pct:0,measured:0,registered:0});
+    }else{
+      var reg=g==='balita'?found.bT:found.dT,meas=g==='balita'?found.bU:found.dU;
+      items.push({rwLabel:'RW '+pad2(r),filled:true,pct:pc(meas,reg),measured:meas,registered:reg});
+    }
+  }
+  PortalCharts.renderRwChart($('rwChart'),items,{ariaLabel:'Grafik kehadiran per RW bulan '+BLN[m-1]});
+}
+
+function withLock(btn,fn){
+  if(btn&&btn.disabled)return;
+  var prev=btn?btn.textContent:'';
+  if(btn){btn.disabled=true;btn.textContent='Menyimpan...'}
+  return Promise.resolve().then(fn).finally(function(){
+    if(btn){btn.disabled=false;btn.textContent=prev}
+  });
+}
+
+function renderHome(){
+  var a=ms(),aFinal=kirBulanFinal();
+  var hasAny=LAST>0||aFinal.length>0;
+  $('home').hidden=!hasAny;
+
+  var hasDemo=a.some(function(m){return DATA[m].contoh});
+  $('demoPill').hidden=!hasDemo;
+
+  if(!hasAny){
+    var pend=window.PERAN==='admin'?kirPendingCount():0;
+    $('stamp1').textContent='Belum ada data final pada periode ini.';
+    $('stamp2').textContent='Data baru dari Google Form akan tampil di sini setelah diverifikasi dan di-ACC Admin.';
+    if(pend>0){
+      $('fresh').hidden=false;$('fresh').className='fresh';
+      $('fresh').innerHTML='<strong>'+pend+' kiriman Google Form baru</strong> sedang menunggu verifikasi Admin. <a class="btn sm" href="#posyandu" style="margin-left:8px">Buka Meja Verifikasi</a>';
+    }else if(window.PERAN==='admin'){
+      $('fresh').hidden=false;$('fresh').className='fresh ok';
+      $('fresh').innerHTML='Portal siap digunakan dari nol. Mulai dengan mengisi Google Form Posyandu RW atau buka <a href="#input" style="color:inherit;font-weight:700">Input &amp; Impor Dinkes</a>.';
+    }else{
+      $('fresh').hidden=true;
+    }
+    $('rwAwalBulan').hidden=true;
+    return;
+  }
+
+  var latestFinalRw=aFinal.length?aFinal[aFinal.length-1]:0;
+  if(latestFinalRw&&LAST){
+    var totA=kirVerifiedTot(latestFinalRw),gA=S.kel;
+    var regA=gA==='balita'?totA.bT:totA.dT,measA=gA==='balita'?totA.bU:totA.dU;
+    $('rwAwalBulan').hidden=false;
+    $('rwAwalIsi').textContent=BLN[latestFinalRw-1]+' 2026: '+totA.n+' dari '+RWN+' RW sudah di-ACC Admin. Kehadiran '+KEL[gA].toLowerCase()+' sementara terverifikasi '+f1(pc(measA,regA))+'% ('+measA+' dari '+regA+' anak).';
+  }else{
+    $('rwAwalBulan').hidden=true;
+  }
+
+  if(!LAST&&aFinal.length){
+    var mf=aFinal[aFinal.length-1],tot=kirVerifiedTot(mf),g=S.kel;
+    var reg=g==='balita'?tot.bT:tot.dT,meas=g==='balita'?tot.bU:tot.dU;
+    $('trendPanel').hidden=true;$('homeTwoCol').style.gridTemplateColumns='1fr';
+    $('stamp1').textContent='Rekap Posyandu Terverifikasi, '+BLN[mf-1]+' 2026';
+    $('stamp2').textContent=tot.n+' dari '+RWN+' RW sudah di-ACC Admin. Menunggu impor angka Stunting/Wasting resmi Dinkes.';
+    $('fresh').hidden=false;$('fresh').className='fresh';
+    $('fresh').textContent='Menampilkan agregat Posyandu terverifikasi. Data resmi Dinkes untuk '+BLN[mf-1]+' belum diimpor.';
+    $('cards').innerHTML=[
+      ['RW Terverifikasi',tot.n+' / '+RWN,'Sudah di-ACC Admin'],
+      ['Sasaran '+KEL[g],String(reg),'Agregat sementara terverifikasi'],
+      ['Ditimbang',String(meas),'Sudah diverifikasi'],
+      ['Kehadiran Posyandu',f1(pc(meas,reg))+'%','Dari '+tot.n+' RW terverifikasi']
+    ].map(function(c){return '<div class="stat"><div class="lbl">'+c[0]+'</div><div class="val sm">'+c[1]+'</div><div class="chg">'+c[2]+'</div></div>'}).join('');
+    $('ringkas').textContent='Terdapat '+tot.n+' dari '+RWN+' RW yang telah diverifikasi Admin pada '+BLN[mf-1]+' 2026 dengan kehadiran '+KEL[g].toLowerCase()+' '+f1(pc(meas,reg))+'% ('+meas+' dari '+reg+' anak).';
+    $('catPanel').hidden=true;
+    $('tmHomeIsi').textContent='Temuan bulanan lengkap muncul setelah data Dinkes / rekap bulan diterbitkan.';
+    renderRwBeranda(mf);
+    $('lnkWa').href='https://wa.me/?text='+encodeURIComponent(waText());
+    return;
+  }
+  $('trendPanel').hidden=false;$('homeTwoCol').style.gridTemplateColumns='';
+
+  var g=S.kel,o=ik(g,LAST),pb=pembanding(LAST,DATA[LAST].contoh),P=pb.P;
+  $('stamp1').textContent='Data Final per '+BLN[LAST-1]+' 2026'+(DATA[LAST].contoh?' (Simulasi)':'');
+  var srcLabel=DATA[LAST].sumber==='dinkes-xlsx'?'Sumber: Excel Resmi Dinkes Kota Yogyakarta':(DATA[LAST].sumber==='gform-agregat'?'Sumber: Rekapitulasi GForm RW Terverifikasi':'Sumber: Input Admin dari Data Dinkes');
+  $('stamp2').textContent=(DATA[LAST].tgl?'Diterima/disahkan pada '+tgl(DATA[LAST].tgl)+'. ':'')+srcLabel+'.';
+
+  var nNow=new Date(),y=nNow.getFullYear(),ex=y>2026?12:(nNow.getDate()>=12?nNow.getMonth():nNow.getMonth()-1);
+  $('fresh').hidden=false;
+  if(y<2026||ex<1||LAST>=ex){
+    $('fresh').className='fresh ok';
+    $('fresh').textContent='Data bulan terbaru ('+BLN[LAST-1]+' 2026) telah terbit dan sesuai jadwal.';
+  }else{
+    $('fresh').className='fresh';
+    $('fresh').textContent='Data final bulan '+BLN[ex-1]+' belum diterbitkan. Yang ditampilkan: '+BLN[LAST-1]+' 2026.';
+  }
+
+  $('cards').innerHTML=['stu','prev','was','hadir'].map(function(k){
+    var v=val(g,LAST,k);
+    var t=LAST>1?'Data '+BLN[LAST-2]+(pb.beda?' berbeda jenis (simulasi & asli)':' belum ada'):'Belum ada bulan pembanding';
+    if(P){
+      var d=v-val(g,P,k),u=(k==='prev'||k==='hadir')?' poin':'';
+      t=Math.abs(d)<0.05?'Sama dengan '+BLN[P-1]:(d>0?'\u25B2 Naik ':'\u25BC Turun ')+(u?f1(Math.abs(d)):Math.abs(d))+u+' dr '+BLN[P-1];
+    }
+    return '<div class="stat"><div class="lbl">'+INDS[k]+'</div><div class="val">'+fmt(k,v)+'</div><div class="chg">'+t+'</div></div>';
+  }).join('');
+
+  $('ringkas').textContent='Pada '+BLN[LAST-1]+' 2026, '+o.stu+' dari '+o.tim+' '+KEL[g].toLowerCase()+' yang diukur terindikasi stunting ('+f1(o.prev)+'%), dengan wasting '+o.was+' anak ('+f1(o.wprev)+'%). Kehadiran ke posyandu mencapai '+f1(o.hadir)+'% ('+o.tim+' dari '+o.sas+' sasaran).';
+  var c=DATA[LAST].cat;$('catPanel').hidden=!c;$('catIsi').textContent=c||'';
+
+  var T=temuan(LAST),ck=kat(T,'cek').length,pr=kat(T,'perhatian').length,bk=kat(T,'baik').length,op=terbuka(LAST);
+  $('tmHomeIsi').innerHTML=(ck+pr?'Bulan '+BLN[LAST-1]+': <b>'+ck+'</b> perlu dicek, <b>'+pr+'</b> perlu perhatian, <b>'+bk+'</b> kabar baik. '+(op?op+' temuan menunggu tindak lanjut.':'Semua temuan telah ditanggapi.'):'Tidak ada temuan janggal atau perhatian. Kabar baik: '+bk+'.');
+
+  $('chartCap').textContent=INDS[S.ind]+' '+KEL[g];
+  var pts=a.map(function(m){
+    var v=val(g,m,S.ind),ikm=ik(g,m);
+    return{
+      label:BLN[m-1].slice(0,3),
+      fullLabel:BLN[m-1]+' 2026',
+      value:v,
+      formatted:fmt(S.ind,v),
+      sub:'Ditimbang '+ikm.tim+'/'+ikm.sas+' ('+f1(ikm.hadir)+'%)',
+      isLast:m===LAST,
+      isDemo:!!DATA[m].contoh
+    };
+  });
+  var thr=S.ind==='prev'?AMB2.prev:(S.ind==='hadir'?AMB2.hadir:undefined);
+  var thrLbl=S.ind==='prev'?'Ambang '+AMB2.prev+'%':(S.ind==='hadir'?'Target '+AMB2.hadir+'%':'');
+  PortalCharts.renderTrendChart($('trendChart'),pts,{
+    isPct:S.ind==='prev'||S.ind==='hadir',
+    threshold:thr,
+    thresholdLabel:thrLbl,
+    ariaLabel:'Grafik '+INDS[S.ind]+' '+KEL[g]
+  });
+
+  renderRwBeranda(Math.max(LAST,latestFinalRw));
+  $('lnkWa').href='https://wa.me/?text='+encodeURIComponent(waText());
+}
+
+document.querySelectorAll('[data-kel]').forEach(function(b){
+  b.onclick=function(){
+    S.kel=b.dataset.kel;
+    document.querySelectorAll('[data-kel]').forEach(function(x){
+      var on=x===b;x.setAttribute('aria-pressed',on);x.classList.toggle('alt',!on);
+    });
+    renderHome();
+  };
+});
+$('sInd').innerHTML=Object.keys(INDS).map(function(k){return '<option value="'+k+'">'+INDS[k]+'</option>'}).join('');
+$('sInd').value='prev';
+$('sInd').onchange=function(){S.ind=this.value;renderHome()};
+
+function waText(){
+  if(!LAST){
+    var af=kirBulanFinal();if(!af.length)return '';
+    var mf=af[af.length-1],t=kirVerifiedTot(mf);
+    return 'PORTAL HAMEMAYU - REKAP POSYANDU TERVERIFIKASI\nKelurahan Tegalpanggung, '+BLN[mf-1]+' 2026 ('+t.n+'/'+RWN+' RW)\n\nBALITA: '+t.bU+'/'+t.bT+' anak ('+f1(pc(t.bU,t.bT))+'%)\nBADUTA: '+t.dU+'/'+t.dT+' anak ('+f1(pc(t.dU,t.dT))+'%)';
+  }
+  var a=ik('balita',LAST),b=ik('baduta',LAST),c=DATA[LAST].cat;
+  function blok(t,o){return t+'\n- Stunting: '+o.stu+' ('+f1(o.prev)+'%)\n- Wasting: '+o.was+'\n- Kehadiran posyandu: '+f1(o.hadir)+'%'}
+  return 'PORTAL HAMEMAYU - DATA RINGKAS GIZI'+(DATA[LAST].contoh?' (SIMULASI)':'')+'\nKelurahan Tegalpanggung, '+BLN[LAST-1]+' 2026\n\n'+blok('BALITA',a)+'\n\n'+blok('BADUTA',b)+(c?'\n\nCatatan: '+c:'');
+}
+function copyTxt(t){
+  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);
+  return new Promise(function(ok,no){
+    var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();
+    try{document.execCommand('copy')?ok():no()}catch(e){no()}a.remove();
+  });
+}
+$('btnWa').onclick=function(){
+  var txt=waText();if(!txt)return;
+  copyTxt(txt).then(function(){$('waNote').textContent='Ringkasan tersalin. Silakan tempel di WhatsApp.'},function(){$('waNote').textContent='Gagal menyalin otomatis. Gunakan tombol Kirim lewat WhatsApp.'});
+};
+
+/* Menu Posyandu & Meja Verifikasi AI Agent */
+function setBadges(){
+  var tmOpen=LAST?terbuka(LAST):0;
+  $('tmBdg').textContent=tmOpen;$('tmBdg').hidden=!tmOpen;
+  $('mTmBdg').textContent=tmOpen;$('mTmBdg').hidden=!tmOpen;
+  var pyPend=(window.PERAN==='admin')?kirPendingCount():0;
+  $('pyBdg').textContent=pyPend;$('pyBdg').hidden=!pyPend;
+  $('mPyBdg').textContent=pyPend;$('mPyBdg').hidden=!pyPend;
+}
+
+function renderPosyandu(){
+  var adm=window.PERAN==='admin';
+  $('pyCrumb').textContent=adm?'Beranda \u203a Meja Verifikasi Posyandu':'Beranda \u203a Progres Posyandu RW';
+  $('pyHeading').textContent=adm?'Verifikasi Data Posyandu & AI Agent':'Data Posyandu RW (Final)';
+  $('pyLead').textContent=adm
+    ?'Kiriman Google Form diperiksa otomatis oleh AI Agent. Data baru tampil di Beranda dan Pembaca setelah Anda klik ACC.'
+    :'Menampilkan data posyandu per RW yang telah diverifikasi dan disahkan oleh Admin Kelurahan.';
+
+  var a=adm?kirBulanSemua():kirBulanFinal();
+  $('pyWarn').hidden=!KIRERR;
+  $('pyKosong').hidden=a.length>0;
+  $('pyIsi').hidden=!a.length;
+  if(!a.length){setBadges();return}
+
+  if(a.indexOf(S.py)<0)S.py=a[a.length-1];
+  $('pyPeriode').innerHTML=a.map(function(m){
+    var pCount=adm?kirList(m).filter(function(x){return x.verifikasi==='belum'}).length:0;
+    return '<option value="'+m+'">'+BLN[m-1]+' 2026'+(pCount?' ('+pCount+' menunggu ACC)':'')+'</option>';
+  }).join('');
+  $('pyPeriode').value=S.py;
+
+  var filterOpts=adm
+    ?[['pending','Menunggu ACC Admin'],['semua','Semua RW (01\u201316)'],['terverifikasi','Sudah ACC (Final)'],['ditolak_belum','Ditolak / Belum Mengisi']]
+    :[['terverifikasi','RW Sudah ACC (Final)'],['semua','Semua RW (01\u201316)'],['belum','RW Belum Mengisi']];
+  if(!filterOpts.some(function(o){return o[0]===S.pyf}))S.pyf=adm?(kirPendingCount()?'pending':'semua'):'semua';
+  $('pyFilter').innerHTML=filterOpts.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('');
+  $('pyFilter').value=S.pyf;
+
+  var m=S.py,L=kirList(m),tot=kirVerifiedTot(m);
+  var pendingM=L.filter(function(x){return x.verifikasi==='belum'}).length;
+  var janggalM=L.filter(function(x){return x.verifikasi==='belum'&&x.aiStatus!=='wajar'}).length;
+
+  $('pyBanding').textContent=DATA[m]
+    ?'Data Dinkes bulan ini: Balita '+DATA[m].balita.ditimbang+'/'+DATA[m].balita.sasaran+' ('+f1(pc(DATA[m].balita.ditimbang,DATA[m].balita.sasaran))+'%), Baduta '+DATA[m].baduta.ditimbang+'/'+DATA[m].baduta.sasaran+' ('+f1(pc(DATA[m].baduta.ditimbang,DATA[m].baduta.sasaran))+'%).'
+    :'Data resmi Dinkes bulan '+BLN[m-1]+' belum diinput.';
+
+  $('pyStat').innerHTML=[
+    ['RW Terverifikasi (Final)',tot.n+' / '+RWN,'Tampil di Beranda & Grafik'],
+    ['Kehadiran Balita (Final)',tot.bT?f1(pc(tot.bU,tot.bT))+'%':'-',tot.bU+' dari '+tot.bT+' terdaftar'],
+    ['Kehadiran Baduta (Final)',tot.dT?f1(pc(tot.dU,tot.dT))+'%':'-',tot.dU+' dari '+tot.dT+' terdaftar'],
+    [adm?'Antrean Menunggu ACC':'RW Belum Terverifikasi',adm?String(pendingM):String(RWN-tot.n),adm?(janggalM?janggalM+' perlu dicek AI':'Semua antrean wajar'):'Menunggu verifikasi Admin']
+  ].map(function(r){return '<div class="stat"><div class="lbl">'+r[0]+'</div><div class="val'+(String(r[1]).length>5?' sm':'')+'">'+r[1]+'</div><div class="chg">'+r[2]+'</div></div>'}).join('');
+
+  var sudah={};L.forEach(function(x){if(x.verifikasi==='terverifikasi')sudah[x.rw]=1});
+  var belum=[];for(var r=1;r<=RWN;r++)if(!sudah[r])belum.push(pad2(r));
+  S.pyBelum=belum;
+  $('pyBelum').textContent=belum.length?'RW belum berstatus final: '+belum.join(', ')+'.':'Seluruh 16 RW sudah berstatus final.';
+  $('btnWaBelum').hidden=!(adm&&belum.length>0);
+
+  $('pySyncPanel').hidden=!(adm&&tot.n>0);
+  if(adm&&tot.n>0){
+    $('pySyncDesc').textContent='Jumlahkan '+tot.n+' RW terverifikasi (Balita '+tot.bU+'/'+tot.bT+', Baduta '+tot.dU+'/'+tot.dT+') ke rekap '+BLN[m-1]+' 2026.'+(DATA[m]&&DATA[m].sumber==='dinkes-xlsx'?' Catatan: angka stunting/wasting Dinkes yang ada akan tetap dipertahankan.':'');
+  }
+
+  var html='',fl=S.pyf,count=0;
+  for(var rw=1;rw<=RWN;rw++){
+    var x=null;L.forEach(function(y){if(y.rw===rw)x=y});
+    if(!adm&&x&&x.verifikasi!=='terverifikasi')x=null;
+
+    if(fl==='pending'&&(!x||x.verifikasi!=='belum'))continue;
+    if(fl==='terverifikasi'&&(!x||x.verifikasi!=='terverifikasi'))continue;
+    if(fl==='ditolak_belum'&&x&&x.verifikasi!=='ditolak')continue;
+    if(fl==='belum'&&x)continue;
+    count++;
+
+    if(!x){
+      html+='<div class="v-card" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center"><strong>RW '+pad2(rw)+'</strong><span class="badge neu">Belum ada kiriman</span></div>';
+      continue;
+    }
+
+    var vBadge=x.verifikasi==='terverifikasi'?'ok':(x.verifikasi==='ditolak'?'bad':'warn');
+    var aiBadge=x.aiStatus==='wajar'?'ok':(x.aiStatus==='janggal'?'bad':'warn');
+    var aiLabel=x.aiStatus==='wajar'?'AI: Wajar':(x.aiStatus==='janggal'?'AI: Janggal':'AI: Perlu Cek');
+
+    html+='<div class="v-card" data-card="'+esc(x.id)+'">';
+    html+='<div class="v-head"><div><p class="v-title">RW '+pad2(x.rw)+' &middot; '+BLN[x.bulan-1]+' '+x.tahun+'</p><p class="v-meta">'+esc(x.peran)+' &middot; Pelaksanaan '+esc(tgl(x.tgl))+(x.dikoreksi?' &middot; <em>Dikoreksi Admin</em>':'')+'</p></div>';
+    html+='<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge '+aiBadge+'">'+aiLabel+'</span><span class="badge '+vBadge+'">'+VER[x.verifikasi]+'</span></div></div>';
+
+    html+='<div class="v-nums">';
+    html+='<div><span>Balita Terdaftar</span><strong>'+x.bT+'</strong></div>';
+    html+='<div><span>Balita Ditimbang</span><strong>'+x.bU+' ('+f1(pc(x.bU,x.bT))+'%)</strong></div>';
+    html+='<div><span>Baduta Terdaftar</span><strong>'+x.dT+'</strong></div>';
+    html+='<div><span>Baduta Ditimbang</span><strong>'+x.dU+' ('+f1(pc(x.dU,x.dT))+'%)</strong></div>';
+    html+='</div>';
+
+    if(x.dikoreksi&&x.nilaiAsli){
+      var na=x.nilaiAsli;
+      html+='<p style="margin:0 0 10px;font-size:13px;color:var(--ink2);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:6px;padding:7px 10px"><strong>Jejak audit koreksi:</strong> Isian asli GForm sebelumnya Balita '+na.bU+'/'+na.bT+', Baduta '+na.dU+'/'+na.dT+(x.alasan?' &middot; Catatan: '+esc(x.alasan):'')+'</p>';
+    }
+
+    if(x.kendala||x.aiPrivasiTersensor){
+      html+='<p style="margin:0 0 10px;font-size:14px"><strong>Kendala lapangan:</strong> '+esc(x.kendala||'-')+(x.aiPrivasiTersensor?' <span class="badge warn" style="margin-left:6px">Data pribadi disensor</span>':'')+'</p>';
+    }
+
+    if(adm){
+      html+='<div class="ai-box '+esc(x.aiStatus)+'">';
+      html+='<div class="ai-box-top"><strong>Pemeriksaan AI Agent ('+(x.aiSumber==='gemini'?'Gemini AI':'Aturan Lokal')+')</strong><span class="badge neu">'+esc(x.aiKategori||'Umum')+'</span></div>';
+      html+='<p><strong>Temuan:</strong> '+esc(x.aiRingkasan||x.catatanPeriksa||'Tidak ada kejanggalan.')+'</p>';
+      html+='<p><strong>Rekomendasi:</strong> '+esc(x.aiRekomendasi||'Tinjau data sebelum menerbitkan.')+'</p>';
+      if(x.catatanPeriksa&&x.aiRingkasan&&x.catatanPeriksa!==x.aiRingkasan){
+        html+='<p style="font-size:12.5px;color:var(--muted)"><em>Detail cek logika: '+esc(x.catatanPeriksa)+'</em></p>';
+      }
+      html+='</div>';
+    }
+
+    if(x.verifikasi==='ditolak'&&x.alasan){
+      html+='<p style="margin:0 0 8px;font-size:13.5px;color:var(--bad)"><strong>Alasan penolakan:</strong> '+esc(x.alasan)+'</p>';
+    }
+    if(x.vOleh){
+      html+='<p class="src" style="margin:0 0 8px">Diverifikasi oleh '+esc(x.vOleh)+(x.vPada?', '+tglD(x.vPada):'')+'</p>';
+    }
+
+    if(adm){
+      html+='<div class="row" style="margin-top:10px">';
+      if(x.verifikasi!=='terverifikasi'){
+        html+='<button class="btn sm" type="button" data-acc="'+esc(x.id)+'">ACC &amp; Terbitkan</button>';
+      }
+      html+='<button class="btn alt sm" type="button" data-koreksi-open="'+esc(x.id)+'">Koreksi Angka &amp; ACC</button>';
+      if(x.verifikasi!=='ditolak'){
+        html+='<button class="btn danger sm" type="button" data-tolak-open="'+esc(x.id)+'">Tolak</button>';
+      }
+      html+='</div>';
+
+      html+='<div class="inline-box" id="kor_'+esc(x.id)+'" hidden>';
+      html+='<strong style="display:block;margin-bottom:8px">Koreksi Angka Sebelum ACC (Nilai asli GForm tersimpan otomatis)</strong>';
+      html+='<div class="grid grid-4">';
+      html+='<div><label>Balita Terdaftar</label><input class="num" type="number" min="0" id="kbT_'+esc(x.id)+'" value="'+x.bT+'"></div>';
+      html+='<div><label>Balita Ditimbang</label><input class="num" type="number" min="0" id="kbU_'+esc(x.id)+'" value="'+x.bU+'"></div>';
+      html+='<div><label>Baduta Terdaftar</label><input class="num" type="number" min="0" id="kdT_'+esc(x.id)+'" value="'+x.dT+'"></div>';
+      html+='<div><label>Baduta Ditimbang</label><input class="num" type="number" min="0" id="kdU_'+esc(x.id)+'" value="'+x.dU+'"></div>';
+      html+='</div>';
+      html+='<label>Catatan koreksi (opsional)</label><input type="text" maxlength="200" id="kcat_'+esc(x.id)+'" placeholder="Mis. diperbaiki sesuai konfirmasi kader RW">';
+      html+='<div class="row"><button class="btn sm" type="button" data-koreksi-save="'+esc(x.id)+'">Simpan Koreksi &amp; ACC</button><button class="btn alt sm" type="button" data-close-box="kor_'+esc(x.id)+'">Batal</button></div>';
+      html+='</div>';
+
+      html+='<div class="inline-box" id="tol_'+esc(x.id)+'" hidden>';
+      html+='<label style="margin-top:0">Alasan menolak kiriman (wajib, maks 200 karakter)</label>';
+      html+='<input type="text" maxlength="200" id="tal_'+esc(x.id)+'" placeholder="Mis. jumlah ditimbang melebihi terdaftar, mohon kirim ulang">';
+      html+='<div class="row"><button class="btn danger sm" type="button" data-tolak-save="'+esc(x.id)+'">Konfirmasi Tolak</button><button class="btn alt sm" type="button" data-close-box="tol_'+esc(x.id)+'">Batal</button></div>';
+      html+='</div>';
+    }
+    html+='</div>';
+  }
+
+  $('pyCardsWrap').innerHTML=count?html:'<div class="panel"><p class="empty-msg">Tidak ada data RW pada filter ini.</p></div>';
+  setBadges();
+}
+
+$('pyPeriode').onchange=function(){S.py=+this.value;$('pyMsg').textContent='';renderPosyandu()};
+$('pyFilter').onchange=function(){S.pyf=this.value;$('pyMsg').textContent='';renderPosyandu()};
+
+$('v-posyandu').onclick=function(e){
+  if(window.PERAN!=='admin')return;
+  var msg=$('pyMsg');
+
+  var closeBtn=e.target.closest('[data-close-box]');
+  if(closeBtn){$(closeBtn.getAttribute('data-close-box')).hidden=true;return}
+
+  var ko=e.target.closest('[data-koreksi-open]');
+  if(ko){
+    var id=ko.getAttribute('data-koreksi-open');
+    $('tol_'+id).hidden=true;$('kor_'+id).hidden=!$('kor_'+id).hidden;return;
+  }
+
+  var to=e.target.closest('[data-tolak-open]');
+  if(to){
+    var id=to.getAttribute('data-tolak-open');
+    $('kor_'+id).hidden=true;$('tol_'+id).hidden=!$('tol_'+id).hidden;return;
+  }
+
+  var acc=e.target.closest('[data-acc]');
+  if(acc){
+    var id=acc.getAttribute('data-acc'),x=KIR[id];if(!x)return;
+    if(x.bU>x.bT||x.dU>x.dT||x.dT>x.bT||x.dU>x.bU){
+      msg.textContent='Angka tidak konsisten (ditimbang > terdaftar atau Baduta > Balita). Gunakan "Koreksi Angka & ACC" atau "Tolak".';
+      return;
+    }
+    msg.textContent='Menyimpan ACC...';
+    withLock(acc,function(){
+      return window.verifikasiKiriman(id,{verifikasi:'terverifikasi',alasan:''}).then(function(){
+        msg.textContent='RW '+pad2(x.rw)+' resmi di-ACC dan langsung tampil di Beranda.';
+      },function(er){msg.textContent='Gagal menyimpan: '+(er&&er.message||'periksa koneksi.')});
+    });
+    return;
+  }
+
+  var ks=e.target.closest('[data-koreksi-save]');
+  if(ks){
+    var id=ks.getAttribute('data-koreksi-save'),x=KIR[id];if(!x)return;
+    var bT=+$('kbT_'+id).value,bU=+$('kbU_'+id).value,dT=+$('kdT_'+id).value,dU=+$('kdU_'+id).value;
+    if([bT,bU,dT,dU].some(function(n){return isNaN(n)||n<0||n%1!==0})){msg.textContent='Semua angka harus bilangan bulat 0 atau lebih.';return}
+    if(bU>bT||dU>dT||dT>bT||dU>bU){msg.textContent='Validasi gagal: Ditimbang tidak boleh melebihi terdaftar, dan Baduta tidak boleh melebihi Balita.';return}
+    var cat=$('kcat_'+id).value.trim().slice(0,200);
+    msg.textContent='Menyimpan koreksi & ACC...';
+    withLock(ks,function(){
+      return window.verifikasiKiriman(id,{
+        verifikasi:'terverifikasi',
+        alasan:cat,
+        dikoreksi:true,
+        nilaiAsli:{bT:x.bT,bU:x.bU,dT:x.dT,dU:x.dU},
+        balitaTerdaftar:bT,balitaDiukur:bU,badutaTerdaftar:dT,badutaDiukur:dU
+      }).then(function(){
+        msg.textContent='Koreksi disimpan dan RW '+pad2(x.rw)+' resmi diterbitkan.';
+      },function(er){msg.textContent='Gagal menyimpan koreksi: '+(er&&er.message||'periksa koneksi.')});
+    });
+    return;
+  }
+
+  var ts=e.target.closest('[data-tolak-save]');
+  if(ts){
+    var id=ts.getAttribute('data-tolak-save'),x=KIR[id];if(!x)return;
+    var al=$('tal_'+id).value.replace(/\s+/g,' ').trim().slice(0,200);
+    if(!al){msg.textContent='Alasan penolakan wajib diisi.';return}
+    msg.textContent='Menyimpan penolakan...';
+    withLock(ts,function(){
+      return window.verifikasiKiriman(id,{verifikasi:'ditolak',alasan:al}).then(function(){
+        msg.textContent='Kiriman RW '+pad2(x.rw)+' ditolak. RW dapat mengirim ulang lewat Google Form.';
+      },function(){msg.textContent='Gagal menyimpan penolakan.'});
+    });
+  }
+};
+
+$('btnWaBelum').onclick=function(){
+  if(window.PERAN!=='admin'||!S.pyBelum||!S.pyBelum.length)return;
+  var txt='Yth. Bapak/Ibu Ketua RW & Kader Posyandu\nRW '+S.pyBelum.join(', ')+' Kelurahan Tegalpanggung\n\nMohon kesediaannya untuk segera mengirimkan laporan agregat Posyandu bulan '+BLN[S.py-1]+' 2026 melalui Google Form Portal HAMEMAYU.\n(Mohon hanya mengisi angka total RW, tanpa mencantumkan nama anak, NIK, atau alamat pribadi).\n\nTerima kasih atas kerja samanya.\nAdmin Data Kelurahan Tegalpanggung';
+  copyTxt(txt).then(function(){
+    $('pyMsg').textContent='Pesan pengingat WA untuk '+S.pyBelum.length+' RW tersalin. Tinggal tempel ke grup WhatsApp.';
+  },function(){
+    $('pyMsg').textContent='Gagal menyalin pesan otomatis.';
+  });
+};
+
+$('btnSyncPeriode').onclick=function(){
+  if(window.PERAN!=='admin')return;
+  var btn=this,m=S.py,tot=kirVerifiedTot(m);
+  if(!tot.n)return;
+  var ex=DATA[m];
+  var bal={sasaran:tot.bT,ditimbang:tot.bU,stunting:ex?ex.balita.stunting:0,wasting:ex?ex.balita.wasting:0};
+  var bad={sasaran:tot.dT,ditimbang:tot.dU,stunting:ex?ex.baduta.stunting:0,wasting:ex?ex.baduta.wasting:0};
+  if(bal.stunting>bal.ditimbang)bal.stunting=0;
+  if(bal.wasting>bal.ditimbang)bal.wasting=0;
+  if(bad.stunting>bad.ditimbang)bad.stunting=0;
+  if(bad.wasting>bad.ditimbang)bad.wasting=0;
+  var today=new Date().toISOString().slice(0,10);
+  $('pyMsg').textContent='Menerbitkan rekap RW ke data final Beranda...';
+  withLock(btn,function(){
+    return window.simpanPeriode(m,(ex&&ex.tgl)||today,bal,bad,(ex&&ex.cat)||'Rekapitulasi dari '+tot.n+' RW Posyandu terverifikasi.',(ex&&ex.tj)||'',false,'gform-agregat','',tot.n).then(function(){
+      $('pyMsg').textContent='Rekap '+BLN[m-1]+' berhasil diterbitkan ke Beranda dan Arsip.';
+    },function(){$('pyMsg').textContent='Gagal menerbitkan rekap periode.'});
+  });
+};
+
+/* Pemeriksaan Cerdas & Temuan */
+function mk(x){return{sas:x.sasaran,tim:x.ditimbang,stu:x.stunting,was:x.wasting,prev:pc(x.stunting,x.ditimbang),hadir:pc(x.ditimbang,x.sasaran)}}
+function cerdas(v,m,cth){
+  var f=[],pb=pembanding(m,cth),P=pb.P,PP=pb.PP,o={balita:mk(v.balita),baduta:mk(v.baduta)};
+  ['sas','tim','stu','was'].forEach(function(k){
+    if(o.baduta[k]>o.balita[k])f.push({lv:'m',c:'baduta-'+k,t:'Jumlah '+LB[k]+' Baduta ('+o.baduta[k]+') melebihi Balita ('+o.balita[k]+'). Baduta termasuk dalam Balita.'});
+  });
+  ['balita','baduta'].forEach(function(g){
+    var x=o[g],n=KEL[g];
+    if(x.hadir>=99.95)f.push({lv:'k',c:'hadir100-'+g,t:n+': kehadiran posyandu tepat 100%. Pastikan jumlah sasaran dan ditimbang benar.'});
+    if(P){
+      var p=ik(g,P),bl=BLN[P-1];
+      if(p.sas&&Math.abs(x.sas-p.sas)/p.sas*100>=AMB.sasaran)f.push({lv:'k',c:'sasaran-'+g,t:n+': jumlah sasaran '+x.sas+' berubah tajam dari '+p.sas+' pada '+bl+'.'});
+      if(Math.abs(x.prev-p.prev)>=AMB.lonjak)f.push({lv:'k',c:'lonjak-'+g,t:n+': prevalensi stunting '+f1(x.prev)+'% berubah '+f1(Math.abs(x.prev-p.prev))+' poin dari '+f1(p.prev)+'% ('+bl+').'});
+      if(Math.abs(x.hadir-p.hadir)>=AMB.hadir)f.push({lv:'k',c:'hadirubah-'+g,t:n+': kehadiran '+f1(x.hadir)+'% berubah '+f1(Math.abs(x.hadir-p.hadir))+' poin dari '+bl+'.'});
+      if(x.sas===p.sas&&x.tim===p.tim&&x.stu===p.stu&&x.was===p.was)f.push({lv:'k',c:'identik-'+g,t:n+': seluruh angka sama persis dengan '+bl+'. Periksa kemungkinan salin-tempel.'});
+      if(x.prev<=p.prev-0.5)f.push({lv:'h',c:'prevturun-'+g,t:n+': prevalensi stunting turun dari '+f1(p.prev)+'% ke '+f1(x.prev)+'% dibanding '+bl+'.'});
+      if(PP&&x.prev<p.prev&&p.prev<ik(g,PP).prev)f.push({lv:'h',c:'prevturun3-'+g,t:n+': prevalensi stunting turun 3 bulan berturut-turut.'});
+      if(x.hadir-p.hadir>=5&&x.hadir<99.95)f.push({lv:'h',c:'hadirnaik-'+g,t:n+': kehadiran naik '+f1(x.hadir-p.hadir)+' poin dibanding '+bl+'.'});
+    }
+  });
+  var r={m:0,k:1,h:2};f.sort(function(a,b){return r[a.lv]-r[b.lv]});f.tanpa=pb.tanpa;f.beda=pb.beda;return f;
+}
+
+var TJ={hadir100:'Kehadiran tepat 100%',sasaran:'Jumlah sasaran berubah besar',lonjak:'Prevalensi stunting berubah tajam',hadirubah:'Kehadiran berubah tajam',identik:'Angka sama persis dengan bulan lalu',prevturun:'Prevalensi stunting turun',prevturun3:'Prevalensi turun tiga bulan berturut-turut',hadirnaik:'Kehadiran ke posyandu naik'};
+var US={
+  baduta:'Periksa ulang angka Baduta dan Balita pada berkas sumber sebelum disimpan.',
+  hadir100:'Cocokkan jumlah ditimbang dan sasaran dengan berkas resmi.',
+  sasaran:'Konfirmasi ke Puskesmas apakah ada pendataan ulang atau perpindahan warga.',
+  lonjak:'Cocokkan dengan berkas Dinkes lalu koordinasikan penyebabnya dengan Puskesmas.',
+  hadirubah:'Tinjau faktor jadwal posyandu, cuaca, atau kehadiran kader di wilayah.',
+  identik:'Pastikan angka bukan salinan bulan sebelumnya.',
+  prevturun:'Berikan apresiasi kepada kader posyandu dan pertahankan program pendampingan.',
+  prevturun3:'Dokumentasikan praktik baik RW/kader sebagai percontohan kelurahan.',
+  hadirnaik:'Catat strategi peningkatan kehadiran agar dapat diterapkan konsisten.',
+  prevtinggi:'Koordinasikan dengan Puskesmas Danurejan I untuk pemetaan intervensi gizi terarah.',
+  prevnaik2:'Bahas kenaikan beruntun pada rapat koordinasi percepatan penurunan stunting kelurahan.',
+  prevnaik:'Cocokkan angka dan pantau trennya pada periode bulan depan.',
+  wastinggi:'Koordinasikan PMT pemulihan dan penimbangan ulang dengan Puskesmas.',
+  wastingnaik:'Pastikan keluarga terkait mendapat pendampingan kader.',
+  hadirrendah:'Kirim pengingat melalui RT/RW dan jadwalkan sweeping penimbangan.'
+};
+
+function temuan(m){
+  var out=[],d=DATA[m],pb=pembanding(m,d.contoh),P=pb.P,PP=pb.PP,cs=cerdas({balita:d.balita,baduta:d.baduta},m,d.contoh);
+  out.tanpa=cs.tanpa;out.beda=cs.beda;
+  cs.forEach(function(x){
+    var s=x.c.split('-'),pr=s[0],g=s[1],jd=pr==='baduta'?'Jumlah '+LB[g]+' Baduta melebihi Balita':TJ[pr]+(KEL[g]?' ('+KEL[g]+')':'');
+    out.push({kat:x.lv==='h'?'baik':'cek',lv:x.lv,c:x.c,judul:jd,isi:x.t,usul:US[pr]});
+  });
+  ['balita','baduta'].forEach(function(g){
+    var x=ik(g,m),n=KEL[g],p=P?ik(g,P):null,pp=PP?ik(g,PP):null;
+    function add(c,jd,isi){out.push({kat:'perhatian',lv:'p',c:c+'-'+g,judul:jd+' ('+n+')',isi:n+': '+isi,usul:US[c]})}
+    if(x.prev>=AMB2.prev)add('prevtinggi','Prevalensi stunting tinggi','prevalensi stunting '+f1(x.prev)+'% melebihi ambang '+AMB2.prev+'%.');
+    if(p){
+      var dl=x.prev-p.prev;
+      if(pp&&x.prev>p.prev&&p.prev>pp.prev)add('prevnaik2','Prevalensi stunting naik 2 bulan berturut-turut','naik dari '+f1(pp.prev)+'% ('+BLN[PP-1]+') ke '+f1(p.prev)+'% lalu '+f1(x.prev)+'%.');
+      else if(dl>=0.5&&dl<AMB.lonjak)add('prevnaik','Prevalensi stunting naik','naik '+f1(dl)+' poin dari '+f1(p.prev)+'% menjadi '+f1(x.prev)+'%.');
+      if(x.wprev-p.wprev>=AMB2.wnaik)add('wastingnaik','Wasting naik','naik '+f1(x.wprev-p.wprev)+' poin dari '+f1(p.wprev)+'% menjadi '+f1(x.wprev)+'%.');
+    }
+    if(x.wprev>=AMB2.wast)add('wastinggi','Wasting tinggi','prevalensi wasting '+f1(x.wprev)+'% melebihi ambang '+AMB2.wast+'%.');
+    if(x.hadir<AMB2.hadir)add('hadirrendah','Kehadiran posyandu rendah','kehadiran '+f1(x.hadir)+'% di bawah target '+AMB2.hadir+'%.');
+  });
+  return out;
+}
+function kat(T,k){return T.filter(function(t){return t.kat===k})}
+function kid(m,c){return '2026-'+pad2(m)+'__'+c}
+function stl(x){return STL[x]||'-'}
+function terbuka(m){return temuan(m).filter(function(t){if(t.kat==='baik')return false;var k=KEP[kid(m,t.c)];return !k||k.status==='belum'||k.status==='proses'}).length}
+
+var LBL={m:['PERIKSA ULANG','m'],k:['PERLU DICEK','k'],p:['PERLU PERHATIAN','p'],h:['KABAR BAIK','h']};
+function kartuTemuan(t){
+  var m=S.tm,k=KEP[kid(m,t.c)],adm=window.PERAN==='admin',l=LBL[t.lv];
+  var h='<div class="fnd '+l[1]+'"><b>'+l[0]+'</b><span class="jd">'+esc(t.judul)+'</span>'+esc(t.isi)+'<p class="us"><strong>Usulan tindakan:</strong> '+esc(t.usul)+'</p>';
+  if(adm)h+='<div class="row" style="margin-top:8px"><button class="btn alt sm" type="button" data-ai="'+t.c+'">Susun Draf Tindak Lanjut</button></div>';
+  if(t.kat!=='baik'){
+    if(adm){
+      h+='<div class="kep"><label for="ks_'+t.c+'">Status tindak lanjut</label><select id="ks_'+t.c+'"><option value="">Pilih status...</option>'+STP.map(function(x){return '<option value="'+x+'"'+(k&&k.status===x?' selected':'')+'>'+STL[x]+'</option>'}).join('')+'</select><label for="kc_'+t.c+'">Catatan keputusan (wajib)</label><textarea id="kc_'+t.c+'" maxlength="300">'+esc(k?k.catatan:'')+'</textarea><div class="row"><button class="btn alt sm" type="button" data-kep="'+t.c+'">Simpan Keputusan</button></div><p class="src" id="km_'+t.c+'" role="status">'+(S.tmMsg===t.c?'Keputusan tersimpan. ':'')+(k?'Diubah oleh '+esc(k.oleh)+(k.pada?', '+tglD(k.pada):'')+'.':'Belum ada keputusan.')+'</p></div>';
+    }else{
+      h+='<div class="kep"><p style="margin:0"><strong>Status:</strong> '+stl(k?k.status:'belum')+'</p>'+(k&&k.catatan?'<p style="margin:4px 0 0"><strong>Catatan:</strong> '+esc(k.catatan)+'</p><p class="src">Dicatat oleh '+esc(k.oleh)+(k.pada?', '+tglD(k.pada):'')+'.</p>':'')+'</div>';
+    }
+  }
+  return h+'</div>';
+}
+
+function renderTemuan(){
+  var a=ms();
+  $('tmKosong').hidden=a.length>0;$('tmIsi').hidden=!a.length;
+  $('aiOut').hidden=true;$('aiMsg').textContent='';$('aiPanel').hidden=window.PERAN!=='admin';
+  if(!a.length){setBadges();return}
+  if(!DATA[S.tm])S.tm=LAST;
+  $('tmPeriode').innerHTML=a.map(function(m){var n=terbuka(m);return '<option value="'+m+'">'+BLN[m-1]+' 2026'+(DATA[m].contoh?' [Simulasi]':'')+(n?' \u00b7 '+n+' terbuka':'')+'</option>'}).join('');
+  $('tmPeriode').value=S.tm;
+  $('tmAmbang').textContent='Ambang acuan: stunting '+AMB2.prev+'%, wasting '+AMB2.wast+'%, target kehadiran '+AMB2.hadir+'%.';
+  var T=temuan(S.tm),cek=kat(T,'cek'),per=kat(T,'perhatian'),baik=kat(T,'baik'),op=terbuka(S.tm),none='<p class="empty-msg">Tidak ada temuan pada kategori ini.</p>';
+  $('tmTanpa').hidden=!T.tanpa;$('tmTanpa').textContent=T.tanpa?tanpaTxt(T.tanpa,T.beda):'';
+  $('tmStat').innerHTML=[['Perlu dicek',cek.length,'Anomali angka'],['Perlu perhatian',per.length,'Indikator di atas ambang'],['Kabar baik',baik.length,'Tren positif'],['Belum selesai',op,'Menunggu keputusan']].map(function(r){return '<div class="stat"><div class="lbl">'+r[0]+'</div><div class="val">'+r[1]+'</div><div class="chg">'+r[2]+'</div></div>'}).join('');
+  $('tmKepWarn').hidden=!KEPERR;
+  $('tmCek').innerHTML=cek.length?cek.map(kartuTemuan).join(''):none;
+  $('tmPer').innerHTML=per.length?per.map(kartuTemuan).join(''):none;
+  $('tmBaik').innerHTML=baik.length?baik.map(kartuTemuan).join(''):none;
+  var ks=Object.keys(KEP).map(function(i){return KEP[i]}).sort(function(x,y){return(y.bulan-x.bulan)||((y.pada||0)-(x.pada||0))});
+  $('tmRiwayat').innerHTML=ks.length?'<table class="rt"><tr><th>Bulan</th><th>Temuan</th><th>Status</th><th>Catatan</th><th>Oleh</th></tr>'+ks.map(function(k){return '<tr><td data-l="Bulan">'+BLN[k.bulan-1]+'</td><td data-l="Temuan">'+esc(k.judul)+'</td><td data-l="Status">'+stl(k.status)+'</td><td data-l="Catatan">'+esc(k.catatan)+'</td><td data-l="Oleh">'+esc(k.oleh)+(k.pada?'<br>'+tglD(k.pada):'')+'</td></tr>'}).join('')+'</table>':'<p class="empty-msg">Belum ada catatan keputusan.</p>';
+  S.tmMsg='';setBadges();
+}
+$('tmPeriode').onchange=function(){S.tm=+this.value;renderTemuan()};
+$('v-temuan').onclick=function(e){
+  var ai=e.target.closest('button[data-ai]');if(ai){aiBuat('jelas',ai.dataset.ai);return}
+  var b=e.target.closest('button[data-kep]');if(!b)return;
+  var c=b.dataset.kep,m=S.tm,st=$('ks_'+c).value,ct=$('kc_'+c).value.trim(),msg=$('km_'+c);
+  if(STP.indexOf(st)<0){msg.textContent='Pilih status tindak lanjut terlebih dahulu.';return}
+  if(!ct){msg.textContent='Catatan keputusan wajib diisi.';return}
+  var t=temuan(m).filter(function(x){return x.c===c})[0];if(!t)return;
+  msg.textContent='Menyimpan...';
+  withLock(b,function(){
+    return window.simpanKep(kid(m,c),{tahun:2026,bulan:m,kode:c,judul:t.judul.slice(0,200),status:st,catatan:ct}).then(function(){
+      S.tmMsg=c;msg.textContent='Keputusan tersimpan.';
+    },function(){msg.textContent='Gagal menyimpan keputusan.'});
+  });
+};
+
+/* Generator Draf Nota Dinas Siap Tempel */
+function aiRingk(x){return 'sasaran '+x.sas+' anak, ditimbang '+x.tim+' ('+f1(x.hadir)+'%), stunting '+x.stu+' ('+f1(x.prev)+'%), wasting '+x.was+' ('+f1(x.wprev)+'%)'}
+function aiBuat(jenis,kode){
+  var m=S.tm,msg=$('aiMsg'),s='';$('aiOut').hidden=true;msg.textContent='';
+  if(window.PERAN!=='admin'||!DATA[m])return;
+  var tglCetak=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'});
+  var b=ik('balita',m),d=ik('baduta',m),T=temuan(m);
+  if(jenis==='tren'){
+    var listBln=ms();
+    s='RINGKASAN LINTAS BULAN 2026 - PORTAL HAMEMAYU\nKelurahan Tegalpanggung, Kemantren Danurejan\nTanggal: '+tglCetak+'\n\n';
+    s+=listBln.map(function(x){
+      var bx=ik('balita',x),dx=ik('baduta',x);
+      return '- '+BLN[x-1]+(DATA[x].contoh?' (Simulasi)':'')+': Balita '+bx.stu+'/'+bx.tim+' ('+f1(bx.prev)+'%, hadir '+f1(bx.hadir)+'%) | Baduta '+dx.stu+'/'+dx.tim+' ('+f1(dx.prev)+'%, hadir '+f1(dx.hadir)+'%)';
+    }).join('\n');
+    s+='\n\nDemikian rekap perkembangan bulanan sebagai bahan evaluasi pimpinan.';
+    $('aiLbl').textContent='Ringkasan Lintas Bulan';$('aiTxt').value=s;$('aiOut').hidden=false;msg.textContent='Ringkasan siap disalin.';return;
+  }
+  var list=jenis==='jelas'?T.filter(function(t){return t.c===kode}):T;
+  if(!list.length&&jenis==='jelas'){msg.textContent='Temuan tidak ditemukan.';return}
+  s='NOTA DINAS RINGKAS - PORTAL HAMEMAYU\nKelurahan Tegalpanggung, Kemantren Danurejan\n----------------------------------------\n';
+  s+='Kepada  : Yth. Lurah Tegalpanggung\nDari    : Admin Data Stunting Kelurahan\nTanggal : '+tglCetak+'\n';
+  s+='Perihal : Laporan Data Gizi & Tindak Lanjut Bulan '+BLN[m-1]+' 2026'+(DATA[m].contoh?' (Simulasi)':'')+'\n\n';
+  s+='1. Ringkasan Capaian Bulan '+BLN[m-1]+' 2026:\n';
+  s+='   - Balita (0-59 bln) : '+aiRingk(b)+'\n';
+  s+='   - Baduta (0-23 bln) : '+aiRingk(d)+'\n\n';
+  s+='2. '+(jenis==='jelas'?'Fokus Temuan & Usulan Tindak Lanjut:':'Daftar Temuan & Status Tindak Lanjut:')+'\n';
+  s+=(list.length?list.map(function(t,idx){
+    var kp=KEP[kid(m,t.c)];
+    var st=kp?('['+stl(kp.status)+'] '+kp.catatan):'Usulan: '+t.usul;
+    return '   '+(idx+1)+'. '+t.judul+' - '+t.isi+'\n      Tindak lanjut: '+st;
+  }).join('\n'):'   - Tidak ada temuan khusus; seluruh indikator dalam batas aman.')+'\n\n';
+  s+='Demikian disampaikan untuk menjadi periksa dan arahan lebih lanjut. Terima kasih.';
+  $('aiLbl').textContent='Draf Nota Dinas (Siap Tempel)';$('aiTxt').value=s;$('aiOut').hidden=false;msg.textContent='Draf nota dinas siap disalin.';
+}
+$('aiNota').onclick=function(){aiBuat('nota')};
+$('aiTren').onclick=function(){aiBuat('tren')};
+$('aiCopy').onclick=function(){copyTxt($('aiTxt').value).then(function(){$('aiMsg').textContent='Draf nota tersalin.'})};
+
+/* Arsip & Cetak */
+function ringTbl(g,m){
+  var o=ik(g,m);
+  return '<h3>'+KEL[g].toUpperCase()+'</h3><div class="scroll"><table><tr><th>No</th><th>Kategori</th><th class="r">Jumlah</th><th>Keterangan</th></tr>'+
+  [['1',KEL[g]+' stunting',o.stu,''],['2','Prevalensi stunting',f1(o.prev)+'%',o.stu+' dari '+o.tim+' diukur'],['3',KEL[g]+' ditimbang',f1(o.hadir)+'%',o.tim+' dari '+o.sas],['4',KEL[g]+' wasting (gizi kurang)',o.was,f1(o.wprev)+'% dari diukur']].map(function(r){
+    return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td class="n">'+r[2]+'</td><td>'+r[3]+'</td></tr>';
+  }).join('')+'</table></div>';
+}
+function showMonth(m){
+  S.am=m;$('arsipIsi').hidden=false;
+  $('arsipJudul').textContent='Portal HAMEMAYU: Data Ringkas Gizi, '+BLN[m-1]+' 2026'+(DATA[m].contoh?' (Simulasi)':'');
+  var src=DATA[m].sumber==='dinkes-xlsx'?'Impor Excel Resmi Dinkes ('+esc(DATA[m].berkas)+')':(DATA[m].sumber==='gform-agregat'?'Rekapitulasi GForm Posyandu Terverifikasi ('+(DATA[m].rwTerhitung||0)+' RW)':'Input Manual Admin');
+  $('arsipTbl').innerHTML=ringTbl('balita',m)+'<div style="height:16px"></div>'+ringTbl('baduta',m)+'<p class="src">Sumber: '+src+(DATA[m].tgl?' &middot; Tanggal: '+tgl(DATA[m].tgl):'')+'.</p>'+(DATA[m].cat?'<p class="src"><strong>Catatan:</strong> '+esc(DATA[m].cat)+'</p>':'');
+  var t=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'});
+  $('sign').innerHTML='<div><p>Mengetahui,<br>Lurah Tegalpanggung</p><br><br><p>(..............................)</p></div><div><p>Yogyakarta, '+t+'<br>Admin Data</p><br><br><p>(..............................)</p></div>';
+  document.querySelectorAll('#bulanGrid button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.m===m)});
+}
+function renderArsip(){
+  var a=ms();
+  $('bulanGrid').innerHTML=BLN.map(function(b,k){return '<button class="btn alt sm" type="button" data-m="'+(k+1)+'"'+(DATA[k+1]?'':' disabled')+'>'+b+'</button>'}).join('');
+  document.querySelectorAll('#bulanGrid button').forEach(function(b){b.onclick=function(){showMonth(+b.dataset.m)}});
+  if(DATA[S.am])showMonth(S.am);else if(LAST)showMonth(LAST);else $('arsipIsi').hidden=true;
+
+  $('btnPrintTahun').disabled=!a.length;
+  if(a.length){
+    var pts=a.map(function(m){
+      var o=ik('balita',m);
+      return{label:BLN[m-1].slice(0,3),fullLabel:BLN[m-1]+' 2026',value:o.prev,formatted:f1(o.prev)+'%',sub:'Balita: '+o.stu+'/'+o.tim,isLast:m===LAST,isDemo:!!DATA[m].contoh};
+    });
+    PortalCharts.renderTrendChart($('arsipTrendChart'),pts,{isPct:true,threshold:AMB2.prev,thresholdLabel:'Ambang '+AMB2.prev+'%',ariaLabel:'Grafik tren tahunan'});
+    $('arsipTahunTbl').innerHTML='<div class="scroll"><table><tr><th>Bulan</th><th class="r">Balita Stunting</th><th class="r">Prev. Balita</th><th class="r">Hadir Balita</th><th class="r">Baduta Stunting</th><th class="r">Prev. Baduta</th></tr>'+
+      a.map(function(m){
+        var b=ik('balita',m),d=ik('baduta',m);
+        return '<tr><td>'+BLN[m-1]+(DATA[m].contoh?' (Simulasi)':'')+'</td><td class="n">'+b.stu+' / '+b.tim+'</td><td class="n">'+f1(b.prev)+'%</td><td class="n">'+f1(b.hadir)+'%</td><td class="n">'+d.stu+' / '+d.tim+'</td><td class="n">'+f1(d.prev)+'%</td></tr>';
+      }).join('')+'</table></div>';
+    var t=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jakarta'});
+    $('signTahun').innerHTML='<div><p>Mengetahui,<br>Lurah Tegalpanggung</p><br><br><p>(..............................)</p></div><div><p>Yogyakarta, '+t+'<br>Admin Data</p><br><br><p>(..............................)</p></div>';
+  }
+}
+var CH='Bulan;Kelompok;Jumlah sasaran;Jumlah ditimbang;Kehadiran (%);Stunting;Prevalensi stunting (%);Wasting;Prevalensi wasting (%)';
+var AH=['Bulan','Kelompok','Jumlah sasaran','Jumlah ditimbang','Kehadiran (%)','Stunting','Prevalensi stunting (%)','Wasting','Prevalensi wasting (%)'],AW=[12,12,16,18,15,10,22,10,22];
+function rowsCsv(m){return['balita','baduta'].map(function(g){var o=ik(g,m);return[BLN[m-1],KEL[g],o.sas,o.tim,f1(o.hadir),o.stu,f1(o.prev),o.was,f1(o.wprev)].join(';')})}
+function arows(m){return['balita','baduta'].map(function(g){var o=ik(g,m);return[BLN[m-1],KEL[g],o.sas,o.tim,+o.hadir.toFixed(1),o.stu,+o.prev.toFixed(1),o.was,+o.wprev.toFixed(1)]})}
+function saveCsv(name,text){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+text],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove();$('note').textContent='Berkas CSV diunduh.'}
+function xl(name,aoa){if(!window.XLSX){$('note').textContent='Fitur Excel belum termuat.';return}var ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=AW.map(function(w){return{wch:w}});var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Data');XLSX.writeFile(wb,name);$('note').textContent='Berkas Excel diunduh.'}
+window.addEventListener('afterprint',function(){document.body.classList.remove('print-year')});
+$('btnPrint').onclick=function(){document.body.classList.remove('print-year');window.print()};
+$('btnPrintTahun').onclick=function(){if(!ms().length)return;document.body.classList.add('print-year');window.print()};
+$('btnDlBulan').onclick=function(){if(S.am)saveCsv('data-gizi-tegalpanggung-'+BLN[S.am-1].toLowerCase()+'-2026.csv',[CH].concat(rowsCsv(S.am)).join('\r\n'))};
+$('btnDlTahun').onclick=function(){var r=[CH];ms().forEach(function(m){r=r.concat(rowsCsv(m))});saveCsv('rekapitulasi-tegalpanggung-2026.csv',r.join('\r\n'))};
+$('btnXlBulan').onclick=function(){if(S.am)xl('data-gizi-tegalpanggung-'+BLN[S.am-1].toLowerCase()+'-2026.xlsx',[AH].concat(arows(S.am)))};
+$('btnXlTahun').onclick=function(){var r=[AH];ms().forEach(function(m){r=r.concat(arows(m))});xl('rekapitulasi-tegalpanggung-2026.xlsx',r)};
+
+/* Input & Impor Excel Dinkes */
+function buildInput(){
+  $('formIn').innerHTML=['balita','baduta'].map(function(g){
+    return '<div class="panel"><h3>'+KEL[g]+(g==='balita'?' (0\u201359 bulan)':' (0\u201323 bulan)')+'</h3><div class="grid grid-4">'+FLD.map(function(f){return '<div><label for="i_'+g+'_'+f[0]+'">'+f[1]+'</label><input class="num" type="number" min="0" step="1" id="i_'+g+'_'+f[0]+'"></div>'}).join('')+'</div><p class="src" id="pv_'+g+'"></p></div>';
+  }).join('');
+  var opts=BLN.map(function(b,k){return '<option value="'+(k+1)+'">'+b+' 2026</option>'}).join('');
+  $('inPeriode').innerHTML=opts;$('impPeriode').innerHTML=opts;
+  $('inPeriode').value=Math.min(LAST+1,12);
+  isiForm();
+  document.querySelectorAll('input.num').forEach(function(e){e.oninput=preview});
+}
+function getV(){var v={};['balita','baduta'].forEach(function(g){v[g]={};FLD.forEach(function(f){var e=$('i_'+g+'_'+f[0]).value;v[g][f[0]]=e===''?null:+e})});return v}
+function preview(){var v=getV();['balita','baduta'].forEach(function(g){var x=v[g];$('pv_'+g).textContent=(x.sasaran&&x.ditimbang!==null)?'Kehadiran '+f1(pc(x.ditimbang,x.sasaran))+'%'+(x.stunting!==null&&x.ditimbang?'. Prevalensi stunting '+f1(pc(x.stunting,x.ditimbang))+'%.':''):''})}
+function isiForm(){
+  var m=+$('inPeriode').value,d=DATA[m];
+  ['balita','baduta'].forEach(function(g){FLD.forEach(function(f){$('i_'+g+'_'+f[0]).value=(d&&!d.contoh)?d[g][f[0]]:''})});
+  $('inTgl').value=(d&&!d.contoh&&d.tgl)||'';
+  $('inCat').value=(d&&!d.contoh&&d.cat)||'';
+  $('cerdas').hidden=true;S.sig='';$('cekHasil').style.display='none';preview();
+}
+function cekForm(){
+  var msg=[],v=getV();
+  ['balita','baduta'].forEach(function(g){
+    var x=v[g];
+    FLD.forEach(function(f){var n=x[f[0]];if(n===null)msg.push(KEL[g]+': '+f[1]+' belum diisi.');else if(n<0||n%1)msg.push(KEL[g]+': '+f[1]+' harus bulat.')});
+    if(x.sasaran!==null&&x.ditimbang>x.sasaran)msg.push(KEL[g]+': ditimbang melebihi sasaran.');
+    if(x.ditimbang!==null&&x.stunting>x.ditimbang)msg.push(KEL[g]+': stunting melebihi ditimbang.');
+    if(x.ditimbang!==null&&x.wasting>x.ditimbang)msg.push(KEL[g]+': wasting melebihi ditimbang.');
+  });
+  $('cekHasil').style.display='block';
+  $('cekHasil').innerHTML=msg.length?'<b>Ditemukan '+msg.length+' catatan:</b><ul style="margin:6px 0 0;padding-left:18px">'+msg.map(function(m){return '<li>'+m+'</li>'}).join('')+'</ul>':'<b>Pemeriksaan dasar lolos.</b> Data siap disimpan.';
+  return msg.length;
+}
+function showCerdas(f){
+  var el=$('cerdas'),L={m:'PERIKSA ULANG',k:'PERLU DICEK',h:'KABAR BAIK'};
+  el.hidden=false;
+  el.innerHTML='<div class="panel"><p class="cap">Hasil Pemeriksaan Sistem</p>'+(f.length?f.map(function(x){return '<div class="fnd '+x.lv+'"><b>'+L[x.lv]+'</b>'+esc(x.t)+'</div>'}).join(''):'<div class="fnd h"><b>LOLOS</b>Tidak ada anomali pada data.</div>')+(f.some(function(x){return x.lv==='k'})?'<label class="chk"><input type="checkbox" id="ckOk"> Saya sudah memeriksa temuan di atas dan datanya benar.</label><label for="ckNote">Catatan pemeriksaan (wajib)</label><input type="text" id="ckNote" maxlength="300">':'')+'</div>';
+}
+$('inPeriode').onchange=isiForm;
+$('btnCek').onclick=function(){if(cekForm()){$('cerdas').hidden=true;return}showCerdas(cerdas(getV(),+$('inPeriode').value,false))};
+$('btnKosong').onclick=function(){document.querySelectorAll('#formIn input.num').forEach(function(e){e.value=''});$('inCat').value='';$('cekHasil').style.display='none';$('cerdas').hidden=true;preview()};
+$('btnSimpan').onclick=function(){
+  if(cekForm())return;
+  var t=$('inTgl').value;if(!t){$('cekHasil').style.display='block';$('cekHasil').innerHTML='<b>Tanggal data diterima belum diisi.</b>';return}
+  var m=+$('inPeriode').value,v=getV(),f=cerdas(v,m,false),nt='';showCerdas(f);
+  if(f.some(function(x){return x.lv==='m'})){$('cekHasil').innerHTML='<b>Belum dapat disimpan.</b> Perbaiki item berlabel PERIKSA ULANG.';return}
+  if(f.some(function(x){return x.lv==='k'})){if(!$('ckOk').checked||!$('ckNote').value.trim()){$('cekHasil').innerHTML='<b>Konfirmasi diperlukan.</b> Centang pernyataan dan isi catatan pemeriksaan.';return}nt=$('ckNote').value.trim()}
+  var btn=this;
+  $('cekHasil').textContent='Menyimpan...';
+  var sm=(S.imp&&S.imp.bulan===m&&['balita','baduta'].every(function(g){return FLDK.every(function(k){return v[g][k]===S.imp.d[g][k]})}))?{sumber:'dinkes-xlsx',berkas:S.imp.nama.slice(0,150)}:{sumber:'manual',berkas:''};
+  withLock(btn,function(){
+    return window.simpanPeriode(m,t,v.balita,v.baduta,$('inCat').value.trim(),nt,false,sm.sumber,sm.berkas,0).then(function(){
+      $('cekHasil').innerHTML='<b>Data final tersimpan.</b>';
+    },function(){$('cekHasil').innerHTML='<b>Gagal menyimpan.</b> Periksa hak akses dan koneksi.'});
+  });
+};
+
+/* Parser Excel Dinkes Client-Side (Diperkuat untuk format SIGIZIKESGA Kota Yogyakarta) */
+function nrm(s){return String(s==null?'':s).replace(/\s+/g,' ').trim().toLowerCase()}
+function nrmSheet(s){return String(s==null?'':s).toLowerCase().replace(/[^a-z0-9]/g,'')}
+function nrmLur(s){return String(s==null?'':s).toLowerCase().replace(/[^a-z]/g,'')}
+function celV(ws,r,c){var x=ws[XLSX.utils.encode_cell({r:r,c:c})];return x?x.v:undefined}
+function impBulanDariNama(n){var t=String(n).toLowerCase(),r=[];BLN.forEach(function(b,i){if(new RegExp('(^|[^a-z])'+b.toLowerCase()+'([^a-z]|$)').test(t))r.push(i+1)});return r.length===1?r[0]:0}
+function dinkesTabel(ws,nm,jenis){
+  var rg=XLSX.utils.decode_range(ws['!ref']||'A1:A1'),maxR=Math.min(rg.e.r,400),maxC=Math.min(rg.e.c,80),top=-1,ds=-1,r,c;
+  for(r=0;r<=Math.min(maxR,30);r++){if(/^no\.?$/.test(nrm(celV(ws,r,0)))){top=r;break}}
+  if(top<0)throw{msg:nm+': judul tabel tidak ditemukan.'};
+  for(r=top+1;r<=maxR;r++){var a0=celV(ws,r,0);if(/^\d+$/.test(String(a0==null?'':a0).trim())){ds=r;break}}
+  if(ds<0||ds-top>8)throw{msg:nm+': susunan kolom tidak dikenali.'};
+  var fill={};(ws['!merges']||[]).forEach(function(m){if(m.s.r>=top&&m.s.r<ds){var v=celV(ws,m.s.r,m.s.c);if(v!==undefined&&nrm(v)!==''){for(var a=m.s.r;a<=Math.min(m.e.r,ds-1);a++)for(var b=m.s.c;b<=Math.min(m.e.c,maxC);b++)fill[a+','+b]=v}}});
+  var paths=[];for(c=0;c<=maxC;c++){var p=[];for(r=top;r<ds;r++){var v=celV(ws,r,c);if(v===undefined||nrm(v)==='')v=fill[r+','+c];if(v!==undefined&&nrm(v)){var t=nrm(v);if(!p.length||p[p.length-1]!==t)p.push(t)}}paths.push(p)}
+  var hit=[],hc=-1;for(r=ds;r<=maxR;r++){for(c=0;c<=5;c++){var x=celV(ws,r,c);if(typeof x==='string'&&nrmLur(x)==='tegalpanggung'){hit.push(r);hc=c;break}}}
+  if(hit.length!==1)throw{msg:nm+': baris Tegalpanggung tidak ditemukan unik.'};
+  var r0=hit[0];
+  function kol(fn,label){var h=[];paths.forEach(function(p,i){if(p.length&&fn(p))h.push(i)});if(h.length!==1)throw{msg:nm+': kolom "'+label+'" tidak ditemukan ('+h.length+').'};return h[0]}
+  function tot(p){var l=p[p.length-1];return l==='total'||l==='jumlah'}
+  function ada(p,s){return p.indexOf(s)>=0}
+  function ang(ci,label){var v=celV(ws,r0,ci);if(typeof v==='string'&&/^\s*\d+\s*$/.test(v))v=+v;if(typeof v!=='number'||!isFinite(v)||v<0||v%1)throw{msg:nm+': nilai "'+label+'" tidak valid.'};return v}
+  var cs=kol(function(p){return tot(p)&&p.length===2&&/^(jml|jumlah) (balita|baduta)$/.test(p[0])},'Jumlah sasaran'),
+      cd=kol(function(p){return tot(p)&&p.length===2&&/diukur/.test(p[0])},'Jumlah diukur'),
+      o={sasaran:ang(cs,'Sasaran'),diukur:ang(cd,'Diukur')};
+  if(jenis==='tbu'){
+    o.stunting=ang(kol(function(p){return ada(p,'stunting')&&tot(p)},'Stunting'),'Stunting');
+    o.a=ang(kol(function(p){return ada(p,'sangat pendek')&&tot(p)},'Sangat pendek'),'Sangat pendek');
+    o.b=ang(kol(function(p){return ada(p,'pendek')&&tot(p)},'Pendek'),'Pendek');
+  }else{
+    o.wasting=ang(kol(function(p){return ada(p,'wasting')&&tot(p)},'Wasting'),'Wasting');
+    o.a=ang(kol(function(p){return ada(p,'gizi buruk')&&tot(p)},'Gizi buruk'),'Gizi buruk');
+    o.b=ang(kol(function(p){return ada(p,'gizi kurang')&&tot(p)},'Gizi kurang'),'Gizi kurang');
+  }
+  var pk=celV(ws,r0,1);o.puskesmas=typeof pk==='string'?pk.trim().slice(0,60):'';
+  var n=0,sm=0;for(r=ds;r<=maxR;r++){var nn=celV(ws,r,hc);if(typeof nn==='string'&&nrm(nn)&&nrm(nn)!=='jumlah'&&nrm(nn)!=='kota yogyakarta'&&nrm(nn)!=='kota yk'){var g=celV(ws,r,cs),j=celV(ws,r,cd);if(typeof g==='number'&&typeof j==='number'){n++;if(g===j)sm++}}}
+  o.n=n;o.s=sm;return o;
+}
+function dinkesParse(wb){
+  try{
+    var S4={};['balitatbu','badutatbu','balitabbtb','badutabbtb'].forEach(function(k){
+      var n=wb.SheetNames.filter(function(x){return nrmSheet(x)===k});
+      if(n.length!==1)throw{msg:'Sheet "'+k.toUpperCase()+'" tidak ditemukan.'};
+      S4[k]=wb.Sheets[n[0]];
+    });
+    var d={},info={};
+    ['balita','baduta'].forEach(function(g){
+      var t=dinkesTabel(S4[g+'tbu'],'Sheet '+g.toUpperCase()+' TBU','tbu'),b=dinkesTabel(S4[g+'bbtb'],'Sheet '+g.toUpperCase()+' BBTB','bbtb');
+      if(t.stunting!==t.a+t.b||b.wasting!==b.a+b.b||t.sasaran!==b.sasaran||t.diukur!==b.diukur)throw{msg:'Pemeriksaan silang gagal pada '+g};
+      d[g]={sasaran:t.sasaran,ditimbang:t.diukur,stunting:t.stunting,wasting:b.wasting};
+      if(g==='balita'){info.puskesmas=t.puskesmas;info.n=t.n;info.s=t.s}
+    });
+    return{ok:true,d:d,info:info};
+  }catch(e){return{ok:false,err:e&&e.msg?e.msg:'Berkas Excel Dinkes tidak dikenali.'}}
+}
+$('impFile').onchange=function(){IMP=null;$('impHasil').innerHTML='';var f=this.files&&this.files[0];if(f){var m=impBulanDariNama(f.name);if(m)$('impPeriode').value=String(m)}};
+$('impBaca').onclick=function(){
+  var f=$('impFile').files&&$('impFile').files[0];if(!f){$('impHasil').textContent='Pilih berkas Excel terlebih dahulu.';return}
+  var rd=new FileReader();
+  rd.onload=function(){
+    var wb=XLSX.read(new Uint8Array(rd.result),{type:'array'}),r=dinkesParse(wb);
+    if(!r.ok){$('impHasil').innerHTML='<div class="fresh bad">'+esc(r.err)+'</div>';return}
+    var m=+$('impPeriode').value;IMP={d:r.d,bulan:m,nama:f.name};
+    var warn100=(r.info&&r.info.n>=10&&r.info.s/r.info.n>=0.8)?'<div class="fresh" style="margin-top:8px"><strong>Catatan SIGIZIKESGA:</strong> '+r.info.s+' dari '+r.info.n+' kelurahan tercatat memiliki jumlah sasaran sama persis dengan diukur (100%). Gunakan data Posyandu RW untuk melihat kehadiran riil.</div>':'';
+    $('impHasil').innerHTML='<div class="fresh ok">Berkas valid untuk <strong>'+BLN[m-1]+' 2026</strong>'+(r.info&&r.info.puskesmas?' (Puskesmas '+esc(r.info.puskesmas)+')':'')+': Balita Stunting '+r.d.balita.stunting+'/'+r.d.balita.ditimbang+' ('+f1(pc(r.d.balita.stunting,r.d.balita.ditimbang))+'%), Baduta Stunting '+r.d.baduta.stunting+'/'+r.d.baduta.ditimbang+' ('+f1(pc(r.d.baduta.stunting,r.d.baduta.ditimbang))+'%).</div>'+warn100+'<button class="btn sm" id="impIsiBtn" type="button">Isi ke Formulir</button>';
+    $('impIsiBtn').onclick=function(){
+      $('inPeriode').value=String(IMP.bulan);isiForm();
+      ['balita','baduta'].forEach(function(g){FLDK.forEach(function(k){$('i_'+g+'_'+k).value=IMP.d[g][k]})});
+      S.imp=IMP;preview();$('inTgl').focus();
+    };
+  };
+  rd.readAsArrayBuffer(f);
+};
+
+/* Seed Data Simulasi Demo */
+function demo(m,g){var b=g==='balita',s=(b?212:84)+((m*7)%9)-4,tim=Math.round(s*Math.min(1,.86+((m*3)%15)/100)),pr=(b?.088:.078)-m*.0025+(((m*7)%5)-2)*.002,wp=(b?.088:.095)-m*.002+(((m*3)%5)-2)*.002;return{sasaran:s,ditimbang:tim,stunting:Math.round(tim*pr),wasting:Math.round(tim*wp)}}
+$('btnSeed').onclick=function(){
+  var tulis=[];for(var m=1;m<=10;m++){if(!DATA[m]||DATA[m].contoh)tulis.push(m)}
+  if(!tulis.length){$('seedMsg').textContent='Januari\u2013Oktober sudah terisi data asli.';return}
+  if(!confirm('Isi '+tulis.length+' bulan simulasi (Januari\u2013Oktober)? Data asli tidak akan ditimpa.'))return;
+  $('seedMsg').textContent='Menyimpan data simulasi...';
+  var p=Promise.resolve();
+  tulis.forEach(function(m){p=p.then(function(){return window.simpanPeriode(m,'2026-'+pad2(Math.min(m+1,12))+'-12',demo(m,'balita'),demo(m,'baduta'),'','',true,'manual','',0)})});
+  p.then(function(){$('seedMsg').textContent='Data simulasi siap untuk presentasi.'},function(){$('seedMsg').textContent='Gagal menyimpan data simulasi.'});
+};
+$('btnHapusCth').onclick=function(){
+  var l=ms().filter(function(m){return DATA[m].contoh});
+  if(!l.length){$('seedMsg').textContent='Tidak ada data simulasi.';return}
+  if(!confirm('Hapus '+l.length+' bulan data simulasi?'))return;
+  $('seedMsg').textContent='Menghapus...';
+  window.hapusContoh(l).then(function(){$('seedMsg').textContent='Data simulasi berhasil dibersihkan.'},function(){$('seedMsg').textContent='Sebagian gagal dihapus.'});
+};
+$('btnResetAll').onclick=function(){
+  var btn=this;
+  if(!confirm('Hapus SEMUA data di web (Beranda, Arsip, Temuan, Keputusan, dan Antrean Posyandu)?\n\nAkun pengguna tidak dihapus. Data baru bisa dimulai bersih dari Google Form.'))return;
+  $('seedMsg').textContent='Menghapus seluruh data portal...';
+  withLock(btn,function(){
+    return window.hapusSemuaData().then(function(n){
+      $('seedMsg').textContent='Semua data portal ('+n+' dokumen) berhasil dihapus. Portal sekarang bersih dari nol.';
+    },function(er){
+      $('seedMsg').textContent='Sebagian data gagal dihapus: '+(er&&er.message||'pastikan firestore.rules terbaru sudah di-deploy.');
+    });
+  });
+};
+
+/* Kelola Pengguna (Termasuk Ubah Peran Langsung di Baris) */
+function renderUsers(){
+  var me=(window.USER_EMAIL||'').toLowerCase();
+  $('uTbl').innerHTML='<tr><th>Email</th><th>Nama</th><th>Jabatan</th><th>Peran</th><th>Status</th><th>Aksi</th></tr>'+
+  (USERS.length?USERS.map(function(u){
+    var self=u.email.toLowerCase()===me;
+    return '<tr><td data-l="Email">'+esc(u.email)+'</td><td data-l="Nama">'+esc(u.nama||'-')+'</td><td data-l="Jabatan">'+esc(u.jabatan||'-')+'</td><td data-l="Peran"><select data-role-e="'+esc(u.email)+'" style="min-height:36px;padding:4px 8px;font-size:13.5px;width:auto"'+(self?' disabled':'')+'><option value="pembaca"'+(u.peran!=='admin'?' selected':'')+'>Pembaca</option><option value="admin"'+(u.peran==='admin'?' selected':'')+'>Admin</option></select></td><td data-l="Status">'+(u.aktif?'Aktif':'Nonaktif')+'</td><td data-l="Aksi"><button class="btn alt sm" type="button" data-e="'+esc(u.email)+'" data-a="'+(u.aktif?0:1)+'"'+(self?' disabled':'')+'>'+(u.aktif?'Nonaktifkan':'Aktifkan')+'</button></td></tr>';
+  }).join(''):'<tr><td colspan="6">Belum ada pengguna.</td></tr>');
+}
+$('uTbl').onchange=function(e){
+  var sel=e.target.closest('select[data-role-e]');if(!sel||sel.disabled)return;
+  $('uMsg').textContent='Mengubah peran...';
+  window.simpanUser(sel.getAttribute('data-role-e'),{peran:sel.value}).then(function(){
+    $('uMsg').textContent='Peran pengguna diperbarui.';return window.muatUser();
+  },function(){$('uMsg').textContent='Gagal mengubah peran.'});
+};
+$('uTbl').onclick=function(e){
+  var b=e.target.closest('button[data-e]');if(!b||b.disabled)return;
+  $('uMsg').textContent='Menyimpan...';
+  withLock(b,function(){
+    return window.simpanUser(b.dataset.e,{aktif:b.dataset.a==='1'}).then(function(){$('uMsg').textContent='Status diperbarui.';return window.muatUser()});
+  });
+};
+$('btnUser').onclick=function(){
+  var btn=this,em=$('uEmail').value.trim().toLowerCase(),me=(window.USER_EMAIL||'').toLowerCase();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('uMsg').textContent='Format email tidak valid.';return}
+  if(em===me&&$('uPeran').value!=='admin'){$('uMsg').textContent='Tidak dapat menurunkan peran akun sendiri.';return}
+  $('uMsg').textContent='Menyimpan...';
+  withLock(btn,function(){
+    return window.simpanUser(em,{nama:$('uNama').value.trim(),jabatan:$('uJabatan').value.trim(),peran:$('uPeran').value,aktif:true}).then(function(){
+      $('uMsg').textContent='Pengguna tersimpan.';$('uEmail').value=$('uNama').value=$('uJabatan').value='';return window.muatUser();
+    },function(){$('uMsg').textContent='Gagal menyimpan pengguna.'});
+  });
+};
+
+window.refreshUI=function(){
+  if(!$('inPeriode').options.length)buildInput();
+  setBadges();
+  var h=(location.hash||'#beranda').slice(1);
+  if(h==='beranda')renderHome();
+  else if(h==='posyandu')renderPosyandu();
+  else if(h==='temuan')renderTemuan();
+  else if(h==='arsip')renderArsip();
+  if(!window._booted){window._booted=1;route()}
+};
+window.addEventListener('resize',function(){if((location.hash||'#beranda')==='#beranda')renderHome()});
+if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+</script>
+
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getFirestore,doc,getDoc,getDocs,collection,query,where,onSnapshot,setDoc,updateDoc,deleteDoc,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {firebaseConfig} from './firebase-config.js';
+
+const q=id=>document.getElementById(id);
+if(firebaseConfig.apiKey==='ISI'){
+  q('loginMsg').textContent='Konfigurasi Firebase belum diisi (public/firebase-config.js).';
+}else{
+  const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+  let user=null,unsubs=[],idle=null;
+
+  const clearSubs=()=>{unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[]};
+  const rst=()=>{clearTimeout(idle);if(user)idle=setTimeout(()=>{q('loginMsg').textContent='Keluar otomatis setelah 20 menit tidak aktif.';signOut(auth)},20*60*1000)};
+  ['click','keydown','touchstart'].forEach(ev=>addEventListener(ev,rst,{passive:true}));
+
+  q('enter').onclick=()=>{
+    if(window._cek)return;
+    q('enter').disabled=true;q('loginMsg').textContent='';
+    signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>{
+      q('loginMsg').textContent='Masuk gagal ('+(e&&e.code||'error')+'). Izinkan popup lalu coba lagi.';
+    }).finally(()=>{q('enter').disabled=!!window._cek});
+  };
+  q('btnKeluar').onclick=()=>signOut(auth);
+
+  window.muatUser=async()=>{
+    const s=await getDocs(collection(db,'users'));
+    USERS=[];s.forEach(d=>USERS.push(Object.assign({email:d.id},d.data())));
+    USERS.sort((a,b)=>a.email.localeCompare(b.email));renderUsers();
+  };
+  window.simpanUser=(email,data)=>setDoc(doc(db,'users',email),data,{merge:true});
+
+  window.simpanPeriode=async(m,t,b,d,c,tj,cth,sumber,berkas,rwTerhitung)=>{
+    const ref=doc(db,'periode','2026-'+String(m).padStart(2,'0'));
+    if(cth){const s0=await getDoc(ref);if(s0.exists()&&!s0.data().contoh)throw{code:'melewati'}}
+    return setDoc(ref,{
+      tahun:2026,bulan:m,status:'final',diterima:t,balita:b,baduta:d,
+      catatan:c||'',tinjauan:tj||'',contoh:!!cth,
+      sumber:sumber||'manual',berkas:sumber==='dinkes-xlsx'?String(berkas||'').slice(0,150):'',
+      rwTerhitung:rwTerhitung||0,
+      diubahOleh:user.email,diubahPada:serverTimestamp()
+    });
+  };
+
+  window.verifikasiKiriman=(id,payload)=>updateDoc(doc(db,'kiriman',id),Object.assign({},payload,{
+    diverifikasiOleh:user.email,diverifikasiPada:serverTimestamp()
+  }));
+
+  window.hapusContoh=async(l)=>{
+    for(const m of l){
+      for(const id of Object.keys(KEP)){if(KEP[id].bulan===m)await deleteDoc(doc(db,'keputusan',id))}
+      await deleteDoc(doc(db,'periode','2026-'+String(m).padStart(2,'0')));
+    }
+  };
+
+  window.hapusSemuaData=async()=>{
+    const cols=['periode','kiriman','keputusan'];
+    let total=0;
+    for(const c of cols){
+      const s=await getDocs(collection(db,c));
+      total+=s.size;
+      await Promise.all(s.docs.map(d=>deleteDoc(d.ref)));
+    }
+    return total;
+  };
+
+  window.simpanKep=(id,data)=>setDoc(doc(db,'keputusan',id),Object.assign({},data,{diubahOleh:user.email,diubahPada:serverTimestamp()}));
+
+  function startRealtime(peran){
+    clearSubs();
+    let ready={p:false,k:false,r:false};
+    const checkBoot=()=>{if(ready.p&&ready.k&&ready.r){q('loginInfo').textContent='';q('login').hidden=true;window.refreshUI()}};
+
+    unsubs.push(onSnapshot(collection(db,'periode'),snap=>{
+      DATA={};let mx=0;
+      snap.forEach(d=>{
+        const x=d.data();if(x.status!=='final'||x.tahun!==2026||!x.balita||!x.baduta)return;
+        DATA[x.bulan]={balita:x.balita,baduta:x.baduta,tgl:x.diterima,cat:x.catatan||'',tj:x.tinjauan||'',contoh:!!x.contoh,sumber:x.sumber||'manual',berkas:x.berkas||'',rwTerhitung:x.rwTerhitung||0};
+        if(x.bulan>mx)mx=x.bulan;
+      });
+      LAST=mx;ready.p=true;checkBoot();
+    },()=>{ready.p=true;checkBoot()}));
+
+    // Kepatuhan Security Rules: Pembaca HANYA boleh membaca kiriman yang berstatus 'terverifikasi'.
+    const kirQuery=peran==='admin'
+      ?collection(db,'kiriman')
+      :query(collection(db,'kiriman'),where('verifikasi','==','terverifikasi'));
+
+    unsubs.push(onSnapshot(kirQuery,snap=>{
+      KIR={};KIRERR=false;
+      snap.forEach(d=>{
+        const x=d.data();
+        KIR[d.id]={
+          id:d.id,tahun:x.tahun,bulan:x.bulan,rw:x.rw,tgl:String(x.tanggalPelaksanaan||''),peran:String(x.peran||''),
+          bT:x.balitaTerdaftar,bU:x.balitaDiukur,dT:x.badutaTerdaftar,dU:x.badutaDiukur,
+          kendala:String(x.kendala||''),status:x.status==='dicek'?'dicek':'lolos',catatanPeriksa:String(x.catatanPeriksa||''),
+          verifikasi:VER[x.verifikasi]?x.verifikasi:'belum',alasan:String(x.alasan||''),
+          vOleh:String(x.diverifikasiOleh||''),vPada:x.diverifikasiPada&&x.diverifikasiPada.toDate?x.diverifikasiPada.toDate():null,
+          dikoreksi:!!x.dikoreksi,
+          nilaiAsli:x.nilaiAsli||null,
+          aiStatus:x.aiStatus||'perhatian',aiKategori:x.aiKategori||'Umum',aiRingkasan:x.aiRingkasan||'',aiRekomendasi:x.aiRekomendasi||'',
+          aiPrivasiTersensor:!!x.aiPrivasiTersensor,aiSumber:x.aiSumber||'aturan-lokal'
+        };
+      });
+      ready.k=true;checkBoot();
+    },()=>{KIRERR=true;ready.k=true;checkBoot()}));
+
+    unsubs.push(onSnapshot(collection(db,'keputusan'),snap=>{
+      KEP={};KEPERR=false;
+      snap.forEach(d=>{
+        const x=d.data();
+        KEP[d.id]={status:x.status,catatan:x.catatan||'',oleh:x.diubahOleh||'',pada:x.diubahPada&&x.diubahPada.toDate?x.diubahPada.toDate():null,judul:x.judul||'',bulan:x.bulan,kode:x.kode};
+      });
+      ready.r=true;checkBoot();
+    },()=>{KEPERR=true;ready.r=true;checkBoot()}));
+  }
+
+  onAuthStateChanged(auth,async u=>{
+    if(!u){
+      user=null;clearSubs();clearTimeout(idle);window._booted=0;
+      q('login').hidden=false;q('btnKeluar').hidden=true;q('acctChip').hidden=true;return;
+    }
+    window._cek=true;q('enter').disabled=true;q('loginInfo').textContent='Memeriksa izin akun...';q('loginMsg').textContent='';
+    try{
+      const r=await getDoc(doc(db,'users',u.email.toLowerCase()));
+      const d=r.exists()?r.data():null;
+      if(!d||d.aktif!==true){
+        q('loginMsg').textContent='Akun '+u.email+' belum terdaftar atau nonaktif. Hubungi Admin.';
+        await signOut(auth);return;
+      }
+      user=u;window.USER_EMAIL=u.email.toLowerCase();window.PERAN=d.peran;
+      q('whoEmail').textContent=u.email;q('whoRole').textContent=d.peran==='admin'?'Admin':'Pembaca';
+      q('acctChip').hidden=false;q('btnKeluar').hidden=false;
+      q('navPosyandu').childNodes[0].textContent=d.peran==='admin'?'Verifikasi ':'Posyandu RW ';
+      const mPyLbl=document.querySelector('#bnav a[href="#posyandu"] span:nth-child(2)');
+      if(mPyLbl)mPyLbl.textContent=d.peran==='admin'?'Verifikasi':'Posyandu';
+      ['#input','#pengguna'].forEach(h=>{const el=document.querySelector('nav.menu a[href="'+h+'"]');if(el)el.hidden=d.peran!=='admin'});
+      q('mMoreBtn').hidden=d.peran!=='admin';
+      q('bnav').hidden=false;
+      rst();
+      q('loginInfo').textContent='Memuat data portal...';
+      startRealtime(d.peran);
+    }catch(e){
+      q('loginMsg').textContent='Gagal memeriksa akun. Periksa koneksi internet Anda.';
+      await signOut(auth);
+    }finally{
+      window._cek=false;q('enter').disabled=false;
+      if(!user)q('loginInfo').textContent='';
+    }
+  });
+}
+</script>
+</body>
+</html>

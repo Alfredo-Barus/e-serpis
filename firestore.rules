@@ -1,0 +1,154 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function aktif() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(db)/documents/users/$(request.auth.token.email))
+        && get(/databases/$(db)/documents/users/$(request.auth.token.email)).data.aktif == true;
+    }
+    function admin() {
+      return aktif()
+        && get(/databases/$(db)/documents/users/$(request.auth.token.email)).data.peran == 'admin';
+    }
+    function dua(n) {
+      return n < 10 ? '0' + string(n) : string(n);
+    }
+
+    // Pengguna hanya bisa membaca dokumen miliknya sendiri (cek peran). Pengelolaan daftar pengguna khusus admin.
+    match /users/{email} {
+      allow get: if request.auth != null && request.auth.token.email == email;
+      allow read, write: if admin();
+    }
+
+    function periodeSah(id) {
+      return request.resource.data.keys().hasOnly([
+          'tahun','bulan','status','diterima','balita','baduta',
+          'catatan','tinjauan','contoh','sumber','berkas',
+          'rwTerhitung','diubahOleh','diubahPada'
+        ])
+        && request.resource.data.tahun is int
+        && request.resource.data.tahun >= 2026 && request.resource.data.tahun <= 2030
+        && request.resource.data.bulan is int
+        && request.resource.data.bulan >= 1 && request.resource.data.bulan <= 12
+        && id == string(request.resource.data.tahun) + '-' + dua(request.resource.data.bulan)
+        && request.resource.data.diubahOleh == request.auth.token.email
+        && request.resource.data.get('catatan','').size() <= 300
+        && request.resource.data.get('tinjauan','').size() <= 300
+        && request.resource.data.get('contoh', false) is bool
+        && request.resource.data.get('sumber', 'manual') in ['manual','dinkes-xlsx','gform-agregat']
+        && request.resource.data.get('berkas', '') is string
+        && request.resource.data.get('berkas', '').size() <= 150
+        && request.resource.data.get('rwTerhitung', 0) is int
+        && request.resource.data.get('rwTerhitung', 0) >= 0
+        && request.resource.data.get('rwTerhitung', 0) <= 16;
+    }
+
+    // Data final bulanan kelurahan: semua pengguna aktif boleh membaca, hanya admin menulis.
+    match /periode/{id} {
+      allow read: if aktif();
+      allow create: if admin() && periodeSah(id);
+      allow update: if admin() && periodeSah(id)
+        && (request.resource.data.get('contoh', false) == false || resource.data.get('contoh', true) == true);
+      allow delete: if admin();
+    }
+
+    // Akun robot untuk Apps Script (GForm -> Sheet -> AI Agent -> Firestore staging).
+    // Least privilege: akun robot tidak terdaftar di /users dan tidak dapat membaca data portal.
+    function robot() {
+      return request.auth != null
+        && request.auth.token.email == 'robot.posyandu@alfredo-94917.firebaseapp.com';
+    }
+
+    function kirimanSah(id) {
+      return request.resource.data.keys().hasOnly([
+          'tahun','bulan','rw','tanggalPelaksanaan','peran',
+          'balitaTerdaftar','balitaDiukur','badutaTerdaftar','badutaDiukur',
+          'kendala','status','catatanPeriksa','waktuForm','verifikasi',
+          'aiStatus','aiKategori','aiRingkasan','aiRekomendasi','aiPrivasiTersensor','aiSumber'
+        ])
+        && request.resource.data.keys().hasAll([
+          'tahun','bulan','rw','tanggalPelaksanaan','peran',
+          'balitaTerdaftar','balitaDiukur','badutaTerdaftar','badutaDiukur',
+          'kendala','status','catatanPeriksa','waktuForm','verifikasi',
+          'aiStatus','aiKategori','aiRingkasan','aiRekomendasi','aiPrivasiTersensor','aiSumber'
+        ])
+        && request.resource.data.tahun is int
+        && request.resource.data.tahun >= 2026 && request.resource.data.tahun <= 2030
+        && request.resource.data.bulan is int && request.resource.data.bulan >= 1 && request.resource.data.bulan <= 12
+        && request.resource.data.rw is int && request.resource.data.rw >= 1 && request.resource.data.rw <= 16
+        && id == string(request.resource.data.tahun) + '-' + dua(request.resource.data.bulan) + '_RW' + dua(request.resource.data.rw)
+        && request.resource.data.tanggalPelaksanaan is string && request.resource.data.tanggalPelaksanaan.size() == 10
+        && request.resource.data.peran in ['Kader posyandu','Ketua RW','Ketua RT','Petugas kelurahan']
+        && request.resource.data.balitaTerdaftar is int && request.resource.data.balitaTerdaftar >= 0 && request.resource.data.balitaTerdaftar <= 9999
+        && request.resource.data.balitaDiukur is int && request.resource.data.balitaDiukur >= 0 && request.resource.data.balitaDiukur <= 9999
+        && request.resource.data.badutaTerdaftar is int && request.resource.data.badutaTerdaftar >= 0 && request.resource.data.badutaTerdaftar <= 9999
+        && request.resource.data.badutaDiukur is int && request.resource.data.badutaDiukur >= 0 && request.resource.data.badutaDiukur <= 9999
+        && request.resource.data.kendala is string && request.resource.data.kendala.size() <= 250
+        && request.resource.data.status in ['lolos','dicek']
+        && request.resource.data.catatanPeriksa is string && request.resource.data.catatanPeriksa.size() <= 400
+        && request.resource.data.waktuForm is string && request.resource.data.waktuForm.size() <= 40
+        && request.resource.data.verifikasi == 'belum'
+        && request.resource.data.aiStatus in ['wajar','perhatian','janggal']
+        && request.resource.data.aiKategori is string && request.resource.data.aiKategori.size() <= 100
+        && request.resource.data.aiRingkasan is string && request.resource.data.aiRingkasan.size() <= 500
+        && request.resource.data.aiRekomendasi is string && request.resource.data.aiRekomendasi.size() <= 500
+        && request.resource.data.aiPrivasiTersensor is bool
+        && request.resource.data.aiSumber in ['gemini','aturan-lokal']
+        && ((request.resource.data.balitaDiukur <= request.resource.data.balitaTerdaftar
+             && request.resource.data.badutaDiukur <= request.resource.data.badutaTerdaftar
+             && request.resource.data.badutaTerdaftar <= request.resource.data.balitaTerdaftar
+             && request.resource.data.badutaDiukur <= request.resource.data.balitaDiukur)
+            || request.resource.data.status == 'dicek');
+    }
+
+    function verifikasiSah() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'verifikasi','diverifikasiOleh','diverifikasiPada','alasan',
+          'dikoreksi','nilaiAsli',
+          'balitaTerdaftar','balitaDiukur','badutaTerdaftar','badutaDiukur'
+        ])
+        && request.resource.data.verifikasi in ['belum','terverifikasi','ditolak']
+        && request.resource.data.diverifikasiOleh == request.auth.token.email
+        && request.resource.data.alasan is string && request.resource.data.alasan.size() <= 250
+        && (request.resource.data.verifikasi != 'ditolak' || request.resource.data.alasan.size() >= 1)
+        && request.resource.data.balitaTerdaftar is int && request.resource.data.balitaTerdaftar >= 0 && request.resource.data.balitaTerdaftar <= 9999
+        && request.resource.data.balitaDiukur is int && request.resource.data.balitaDiukur >= 0 && request.resource.data.balitaDiukur <= 9999
+        && request.resource.data.badutaTerdaftar is int && request.resource.data.badutaTerdaftar >= 0 && request.resource.data.badutaTerdaftar <= 9999
+        && request.resource.data.badutaDiukur is int && request.resource.data.badutaDiukur >= 0 && request.resource.data.badutaDiukur <= 9999
+        && (request.resource.data.verifikasi != 'terverifikasi'
+            || (request.resource.data.balitaDiukur <= request.resource.data.balitaTerdaftar
+                && request.resource.data.badutaDiukur <= request.resource.data.badutaTerdaftar
+                && request.resource.data.badutaTerdaftar <= request.resource.data.balitaTerdaftar
+                && request.resource.data.badutaDiukur <= request.resource.data.balitaDiukur));
+    }
+
+    // Staging & Approval Gate:
+    // - Pembaca HANYA dapat membaca kiriman yang sudah berstatus 'terverifikasi' (data final).
+    // - Admin dapat membaca semua kiriman (termasuk antrean 'belum' dan 'ditolak') untuk verifikasi.
+    match /kiriman/{id} {
+      allow read: if admin() || (aktif() && resource.data.verifikasi == 'terverifikasi');
+      allow create: if robot() && kirimanSah(id);
+      allow update: if (robot() && resource.data.verifikasi == 'ditolak' && kirimanSah(id))
+        || (admin() && verifikasiSah());
+      allow delete: if admin();
+    }
+
+    // Catatan keputusan pimpinan/admin atas temuan bulanan.
+    match /keputusan/{id} {
+      allow read: if aktif();
+      allow create, update: if admin()
+        && request.resource.data.keys().hasOnly(['tahun','bulan','kode','judul','status','catatan','diubahOleh','diubahPada'])
+        && request.resource.data.keys().hasAll(['tahun','bulan','kode','judul','status','catatan','diubahOleh','diubahPada'])
+        && request.resource.data.tahun is int && request.resource.data.tahun >= 2026 && request.resource.data.tahun <= 2030
+        && request.resource.data.diubahOleh == request.auth.token.email
+        && request.resource.data.status in ['proses','selesai','tidakperlu']
+        && request.resource.data.catatan is string
+        && request.resource.data.catatan.size() >= 1 && request.resource.data.catatan.size() <= 300
+        && request.resource.data.judul is string && request.resource.data.judul.size() <= 200
+        && request.resource.data.kode is string && request.resource.data.kode.size() <= 60
+        && request.resource.data.bulan is int && request.resource.data.bulan >= 1 && request.resource.data.bulan <= 12;
+      allow delete: if admin();
+    }
+  }
+}
